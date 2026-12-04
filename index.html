@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Member Assist tactical CRM demonstration prototype">
+  <title>Member Assist — CRM prototype</title>
+  <style>
+    :root {
+      --ink: #17211d;
+      --muted: #5f6d66;
+      --line: #dce4df;
+      --surface: #ffffff;
+      --canvas: #f5f7f5;
+      --brand: #0d5c45;
+      --brand-2: #16795c;
+      --brand-soft: #e7f3ee;
+      --accent: #d0f065;
+      --warning: #9a5a00;
+      --warning-bg: #fff5dd;
+      --danger: #aa2e2e;
+      --danger-bg: #ffeded;
+      --shadow: 0 16px 40px rgba(23, 33, 29, .10);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font: 15px/1.45 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    :focus-visible { outline: 3px solid rgba(22, 121, 92, .3); outline-offset: 2px; }
+
+    .app { min-height: 100vh; display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; padding: 24px 18px;
+      background: #12352b; color: #f5fff9; display: flex; flex-direction: column;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 28px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--accent); color: #12352b; font-size: 20px; font-weight: 900;
+    }
+    .brand strong { display: block; font-size: 17px; letter-spacing: -.02em; }
+    .brand small { color: #bcd3ca; }
+    .nav-label { color: #86a99b; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; margin: 18px 12px 7px; }
+    .nav { display: grid; gap: 5px; }
+    .nav button {
+      border: 0; background: transparent; color: #dcebe5; border-radius: 10px;
+      text-align: left; padding: 11px 12px; display: flex; align-items: center; gap: 11px;
+    }
+    .nav button:hover { background: rgba(255,255,255,.07); }
+    .nav button.active { background: #f5fff9; color: #12352b; font-weight: 750; }
+    .nav .icon { width: 20px; text-align: center; }
+    .sidebar-note {
+      margin-top: auto; padding: 13px; border: 1px solid rgba(255,255,255,.13);
+      border-radius: 12px; color: #c6ddd3; font-size: 12px; background: rgba(255,255,255,.04);
+    }
+    .sidebar-note strong { color: white; }
+
+    .workspace { min-width: 0; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; height: 72px; padding: 0 28px;
+      background: rgba(255,255,255,.93); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .global-search { position: relative; width: min(460px, 48vw); }
+    .global-search input {
+      width: 100%; border: 1px solid var(--line); background: #f8faf8; border-radius: 10px;
+      padding: 10px 13px 10px 38px; color: var(--ink);
+    }
+    .global-search span { position: absolute; left: 13px; top: 9px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .role-preview { display: flex; align-items: center; gap: 8px; }
+    .role-preview label { color: var(--muted); font-size: 12px; }
+    .role-preview select { border: 1px solid var(--line); border-radius: 9px; background: white; padding: 8px 30px 8px 10px; }
+    .avatar { width: 36px; height: 36px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); border-radius: 50%; font-weight: 800; }
+
+    main { padding: 24px 28px 48px; max-width: 1500px; margin: 0 auto; }
+    .demo-banner {
+      margin-bottom: 20px; padding: 11px 14px; display: flex; gap: 10px; align-items: flex-start;
+      border: 1px solid #efd79b; border-radius: 11px; background: var(--warning-bg); color: #67420a;
+    }
+    .demo-banner strong { color: #513300; }
+    .view { display: none; animation: enter .18s ease-out; }
+    .view.active { display: block; }
+    @keyframes enter { from { opacity: 0; transform: translateY(4px); } }
+
+    .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 22px; }
+    .eyebrow { margin: 0 0 4px; color: var(--brand); text-transform: uppercase; letter-spacing: .1em; font-weight: 800; font-size: 11px; }
+    h1 { margin: 0; font-size: clamp(27px, 3vw, 38px); line-height: 1.12; letter-spacing: -.035em; }
+    h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    h3 { margin: 0; font-size: 16px; }
+    .subhead { margin: 7px 0 0; color: var(--muted); max-width: 680px; }
+    .actions { display: flex; gap: 9px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; background: white;
+      color: var(--ink); font-weight: 750; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .btn:hover { border-color: #aebbb4; }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: white; }
+    .btn.primary:hover { background: var(--brand-2); }
+    .btn.danger { color: var(--danger); border-color: #efc8c8; }
+    .btn.small { padding: 6px 10px; font-size: 13px; }
+    .btn:disabled { opacity: .48; cursor: not-allowed; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .metric { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 17px; }
+    .metric .label { color: var(--muted); font-size: 12px; }
+    .metric strong { display: block; font-size: 28px; margin-top: 4px; letter-spacing: -.04em; }
+    .metric small { color: var(--brand); }
+
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 0 rgba(23,33,29,.02); }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 17px 19px; border-bottom: 1px solid var(--line); }
+    .panel-body { padding: 19px; }
+    .filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filters input, .filters select {
+      border: 1px solid var(--line); background: #fbfcfb; border-radius: 9px; padding: 8px 10px; color: var(--ink);
+    }
+    .filters input { min-width: 210px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 11px 16px; text-align: left; color: var(--muted); background: #f8faf8; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; }
+    td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: middle; }
+    tbody tr { transition: background .12s; }
+    tbody tr:hover { background: #f9fbfa; }
+    .name-cell { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+    .initials { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); border-radius: 10px; font-size: 12px; font-weight: 850; }
+    .name-cell strong { display: block; }
+    .name-cell small, .muted { color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 99px; font-size: 12px; font-weight: 750; white-space: nowrap; background: #eef2ef; color: #435149; }
+    .pill.green { background: #e2f4ec; color: #0d694e; }
+    .pill.amber { background: #fff1cf; color: #7c4c00; }
+    .pill.red { background: var(--danger-bg); color: var(--danger); }
+    .pill.blue { background: #e8efff; color: #2d53a1; }
+    .table-action { border: 0; background: transparent; color: var(--brand); font-weight: 800; padding: 5px; }
+    .empty { padding: 38px 18px; text-align: center; color: var(--muted); }
+
+    .split { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+    .case-list { display: grid; gap: 10px; }
+    .case-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+    .case-card p { margin: 4px 0 0; color: var(--muted); }
+    .case-meta { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .rep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .rep-card { padding: 18px; }
+    .rep-card .initials { width: 44px; height: 44px; border-radius: 14px; margin-bottom: 12px; }
+    .rep-card p { color: var(--muted); margin: 6px 0 13px; }
+    .capacity { height: 7px; border-radius: 99px; overflow: hidden; background: #e7ece9; }
+    .capacity span { display: block; height: 100%; background: var(--brand-2); border-radius: inherit; }
+    .capacity-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+
+    .security-card { border: 1px solid #efcf86; background: #fffaf0; border-radius: 14px; padding: 16px; margin-bottom: 16px; display: flex; gap: 12px; }
+    .security-card p { margin: 3px 0 0; color: #694913; }
+    .matrix { display: grid; grid-template-columns: 1.5fr repeat(4, minmax(90px, 1fr)); min-width: 640px; }
+    .matrix > div { padding: 10px 12px; border-top: 1px solid var(--line); text-align: center; }
+    .matrix > div:nth-child(5n+1) { text-align: left; }
+    .matrix .matrix-head { background: #f8faf8; border-top: 0; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+    .check { color: var(--brand); font-weight: 900; }
+
+    dialog { border: 0; padding: 0; width: min(620px, calc(100vw - 28px)); max-height: calc(100vh - 40px); border-radius: 18px; box-shadow: var(--shadow); color: var(--ink); }
+    dialog::backdrop { background: rgba(13, 28, 22, .56); backdrop-filter: blur(2px); }
+    .modal-head { padding: 20px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 15px; align-items: flex-start; }
+    .modal-head p { margin: 4px 0 0; color: var(--muted); }
+    .close-btn { border: 0; background: #f0f3f1; border-radius: 50%; width: 34px; height: 34px; font-size: 20px; }
+    .modal-body { padding: 20px 22px; overflow-y: auto; max-height: calc(100vh - 190px); }
+    .modal-foot { padding: 15px 22px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 9px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-weight: 750; font-size: 13px; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid #cbd5cf; border-radius: 9px; padding: 10px 11px; background: white; color: var(--ink); }
+    .field textarea { resize: vertical; min-height: 90px; }
+    .field small { color: var(--muted); }
+    .field-error { color: var(--danger); font-size: 12px; min-height: 17px; }
+    .form-note { grid-column: 1 / -1; padding: 11px 12px; border-radius: 9px; background: var(--brand-soft); color: #245b49; font-size: 13px; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 40; background: #16372d; color: white; padding: 12px 16px; border-radius: 10px; box-shadow: var(--shadow); transform: translateY(20px); opacity: 0; pointer-events: none; transition: .2s; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 76px minmax(0,1fr); }
+      .sidebar { padding-inline: 11px; }
+      .brand { padding-inline: 7px; }
+      .brand-copy, .nav button span:not(.icon), .nav-label, .sidebar-note { display: none; }
+      .nav button { justify-content: center; padding: 12px 8px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .split { grid-template-columns: 1fr; }
+      .rep-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .app { display: block; }
+      .sidebar { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; top: auto; width: auto; height: 66px; padding: 8px; }
+      .brand, .nav-label, .sidebar-note, .nav-admin-divider { display: none; }
+      .nav { grid-template-columns: repeat(5, 1fr); gap: 2px; }
+      .nav button { padding: 7px 3px; display: grid; gap: 1px; justify-items: center; font-size: 10px; }
+      .nav button span:not(.icon) { display: block; }
+      .workspace { padding-bottom: 67px; }
+      .topbar { padding: 0 14px; height: 64px; }
+      .global-search { width: auto; flex: 1; }
+      .role-preview label, .avatar { display: none; }
+      .role-preview select { width: 116px; padding-inline: 8px; font-size: 12px; }
+      main { padding: 18px 14px 34px; }
+      .page-head { display: grid; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .metric { padding: 14px; }
+      .metric strong { font-size: 24px; }
+      .rep-grid { grid-template-columns: 1fr; }
+      .panel-head { align-items: flex-start; flex-direction: column; }
+      .filters { width: 100%; }
+      .filters input { min-width: 0; width: 100%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .demo-banner { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div class="brand-copy"><strong>Member Assist</strong><small>Tactical CRM demo</small></div>
+      </div>
+      <div class="nav-label">Member services</div>
+      <nav class="nav">
+        <button class="active" data-view="members" aria-current="page"><span class="icon">♙</span><span>Members</span></button>
+        <button data-view="cases"><span class="icon">▣</span><span>Cases</span></button>
+        <button data-view="representatives"><span class="icon">◎</span><span>Representatives</span></button>
+        <button data-view="reports"><span class="icon">▥</span><span>Reports</span></button>
+        <div class="nav-admin-divider"><div class="nav-label">Administration</div></div>
+        <button data-view="users" id="userAdminNav"><span class="icon">⚙</span><span>Users</span></button>
+      </nav>
+      <div class="sidebar-note"><strong>Prototype</strong><br>Data is fictional and stored only in this browser.</div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div class="global-search">
+          <label class="sr-only" for="globalSearch">Find a member</label><span aria-hidden="true">⌕</span>
+          <input id="globalSearch" type="search" placeholder="Find a member by name or ID…" autocomplete="off">
+        </div>
+        <div class="top-actions">
+          <div class="role-preview">
+            <label for="rolePreview">Preview as</label>
+            <select id="rolePreview" title="Preview demo role">
+              <option>Administrator</option><option>Caseworker</option><option>Representative</option><option>Manager</option>
+            </select>
+          </div>
+          <div class="avatar" aria-label="Current demo user">AM</div>
+        </div>
+      </header>
+
+      <main>
+        <div class="demo-banner" role="note">
+          <span aria-hidden="true">⚠</span>
+          <div><strong>Demonstration only.</strong> Role previews change visible controls in this browser; they do not authenticate users or secure data. A real service needs server-side identity, authorisation and audit logging.</div>
+        </div>
+
+        <section class="view active" id="membersView" aria-labelledby="membersTitle">
+          <div class="page-head">
+            <div><p class="eyebrow">Member workspace</p><h1 id="membersTitle">Members</h1><p class="subhead">Start with the person: find their record, understand their needs, then open or follow up a case.</p></div>
+            <div class="actions"><button class="btn" id="exportMembers">Export demo list</button><button class="btn primary permission-register" data-open="memberModal">＋ Add member</button></div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span class="label">Active members</span><strong id="memberCount">0</strong><small>Fictional records</small></div>
+            <div class="metric"><span class="label">Open cases</span><strong id="openCaseCount">0</strong><small>Across all teams</small></div>
+            <div class="metric"><span class="label">Awaiting allocation</span><strong id="unallocatedCount">0</strong><small>Needs attention</small></div>
+            <div class="metric"><span class="label">Due this week</span><strong>5</strong><small>Follow-up actions</small></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h2>Member directory</h2><span class="muted" id="memberResultCount"></span></div><div class="filters"><input id="memberFilter" type="search" placeholder="Search members…"><select id="memberStatusFilter"><option value="all">All statuses</option><option>Active</option><option>Support paused</option></select></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Member</th><th>Member ID</th><th>Contact</th><th>Open cases</th><th>Status</th><th></th></tr></thead><tbody id="memberRows"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="view" id="casesView" aria-labelledby="casesTitle">
+          <div class="page-head"><div><p class="eyebrow">Member support</p><h1 id="casesTitle">Cases</h1><p class="subhead">Track each request from first contact through allocation and resolution.</p></div><button class="btn primary permission-create" data-open="caseModal">＋ New case</button></div>
+          <div class="split">
+            <div class="panel"><div class="panel-head"><h2>Active cases</h2><div class="filters"><select id="caseFilter"><option value="all">All stages</option><option>New</option><option>In progress</option><option>Waiting</option></select></div></div><div class="panel-body case-list" id="caseList"></div></div>
+            <aside class="panel"><div class="panel-head"><h2>Work queue</h2></div><div class="panel-body"><div class="metrics" style="grid-template-columns:1fr 1fr"><div class="metric"><span class="label">High priority</span><strong id="highPriorityCount">0</strong></div><div class="metric"><span class="label">Unallocated</span><strong id="queueUnallocatedCount">0</strong></div></div><p class="muted">Case allocation is available to Administrators, Caseworkers and Managers in this demonstration.</p></div></aside>
+          </div>
+        </section>
+
+        <section class="view" id="representativesView" aria-labelledby="repsTitle">
+          <div class="page-head"><div><p class="eyebrow">People and capacity</p><h1 id="repsTitle">Representatives</h1><p class="subhead">Review specialisms and current caseload before allocating support.</p></div></div>
+          <div class="rep-grid" id="repGrid"></div>
+        </section>
+
+        <section class="view" id="reportsView" aria-labelledby="reportsTitle">
+          <div class="page-head"><div><p class="eyebrow">Service overview</p><h1 id="reportsTitle">Reports</h1><p class="subhead">A lightweight operational view using fictional demonstration data.</p></div></div>
+          <div class="metrics"><div class="metric"><span class="label">Cases resolved</span><strong>86%</strong><small>Within target</small></div><div class="metric"><span class="label">Median first response</span><strong>1.4d</strong><small>Down 0.3 days</small></div><div class="metric"><span class="label">Member satisfaction</span><strong>4.6</strong><small>Out of 5</small></div><div class="metric"><span class="label">Active representatives</span><strong id="repCount">0</strong><small>Across 3 regions</small></div></div>
+          <div class="panel"><div class="panel-head"><h2>Case mix</h2></div><div class="panel-body"><div class="case-list"><div class="case-card"><div><h3>Housing and tenancy</h3><p>Largest current support category</p><div class="capacity" style="margin-top:12px"><span style="width:68%"></span></div></div><strong>34%</strong></div><div class="case-card"><div><h3>Benefits and income</h3><p>Second-largest support category</p><div class="capacity" style="margin-top:12px"><span style="width:48%"></span></div></div><strong>24%</strong></div><div class="case-card"><div><h3>Health and wellbeing</h3><p>Includes referrals and access support</p><div class="capacity" style="margin-top:12px"><span style="width:32%"></span></div></div><strong>16%</strong></div></div></div></div>
+        </section>
+
+        <section class="view" id="usersView" aria-labelledby="usersTitle">
+          <div class="page-head"><div><p class="eyebrow">Administration</p><h1 id="usersTitle">Users</h1><p class="subhead">Create and maintain prototype access profiles without mixing system users with representatives.</p></div><div class="actions"><button class="btn" id="resetDemo">Reset fictional data</button><button class="btn primary permission-manage" id="addUserButton">＋ Add user</button></div></div>
+          <div class="security-card"><span aria-hidden="true">🔒</span><div><h3>Demo permissions are not real security</h3><p>These roles only alter the interface. Production must verify identity and permissions on a trusted server, protect member data, log administrative changes and manage sessions securely.</p></div></div>
+          <div class="panel">
+            <div class="panel-head"><div><h2>User directory</h2><span class="muted" id="userResultCount"></span></div><div class="filters"><input id="userFilter" type="search" placeholder="Search users…"><select id="roleFilter"><option value="all">All roles</option><option>Administrator</option><option>Caseworker</option><option>Representative</option><option>Manager</option></select><select id="userStatusFilter"><option value="all">All statuses</option><option>Active</option><option>Inactive</option></select></div></div>
+            <div class="table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Representative association</th><th>Last sign-in</th><th>Status</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div>
+          </div>
+          <div class="panel" style="margin-top:18px"><div class="panel-head"><div><h2>Role preview matrix</h2><span class="muted">For conversation and testing only</span></div></div><div class="table-wrap"><div class="matrix" id="permissionMatrix"></div></div></div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <dialog id="userModal" aria-labelledby="userModalTitle">
+    <form id="userForm" novalidate>
+      <div class="modal-head"><div><h2 id="userModalTitle">Add user</h2><p>Set up a fictional prototype user.</p></div><button type="button" class="close-btn" data-close aria-label="Close">×</button></div>
+      <div class="modal-body"><div class="form-grid">
+        <input type="hidden" id="userId">
+        <div class="field"><label for="firstName">First name</label><input id="firstName" required maxlength="50" autocomplete="off"></div>
+        <div class="field"><label for="lastName">Last name</label><input id="lastName" required maxlength="50" autocomplete="off"></div>
+        <div class="field full"><label for="userEmail">Email address</label><input id="userEmail" type="email" required maxlength="254" placeholder="name@example.test" autocomplete="off"><div class="field-error" id="emailError" aria-live="polite"></div></div>
+        <div class="field"><label for="userRole">Role</label><select id="userRole" required><option>Administrator</option><option>Caseworker</option><option>Representative</option><option>Manager</option></select></div>
+        <div class="field"><label for="userStatus">Status</label><select id="userStatus"><option>Active</option><option>Inactive</option></select></div>
+        <div class="field full"><label for="userRep">Representative association <span class="muted">(optional)</span></label><select id="userRep"><option value="">No representative association</option></select><small>Link a login to a representative record only when that person also provides member representation.</small></div>
+        <div class="form-note">No invitation is sent and no account is created. This form updates browser-only demonstration data.</div>
+      </div></div>
+      <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Save user</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="memberModal" aria-labelledby="memberModalTitle">
+    <form id="memberForm" novalidate><div class="modal-head"><div><h2 id="memberModalTitle">Add member</h2><p>Capture the minimum details, then continue from their record.</p></div><button type="button" class="close-btn" data-close aria-label="Close">×</button></div><div class="modal-body"><div class="form-grid"><div class="field"><label for="memberFirst">First name</label><input id="memberFirst" required></div><div class="field"><label for="memberLast">Last name</label><input id="memberLast" required></div><div class="field"><label for="memberEmail">Email</label><input id="memberEmail" type="email" required placeholder="name@example.test"></div><div class="field"><label for="memberPhone">Telephone</label><input id="memberPhone" required placeholder="020 7946 0100"></div><div class="field full"><label for="memberNeed">Primary support need</label><select id="memberNeed"><option>Housing and tenancy</option><option>Benefits and income</option><option>Health and wellbeing</option><option>Employment</option></select></div></div></div><div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Create member</button></div></form>
+  </dialog>
+
+  <dialog id="caseModal" aria-labelledby="caseModalTitle">
+    <form id="caseForm" novalidate><div class="modal-head"><div><h2 id="caseModalTitle">Create case</h2><p>Open a request from an existing member record.</p></div><button type="button" class="close-btn" data-close aria-label="Close">×</button></div><div class="modal-body"><div class="form-grid"><div class="field full"><label for="caseMember">Member</label><select id="caseMember" required></select></div><div class="field"><label for="caseCategory">Category</label><select id="caseCategory"><option>Housing and tenancy</option><option>Benefits and income</option><option>Health and wellbeing</option><option>Employment</option></select></div><div class="field"><label for="casePriority">Priority</label><select id="casePriority"><option>Standard</option><option>High</option></select></div><div class="field full"><label for="caseSummary">Summary</label><textarea id="caseSummary" required maxlength="300" placeholder="Describe the member's request…"></textarea></div><div class="field full"><label for="caseRep">Allocate representative <span class="muted">(optional)</span></label><select id="caseRep"><option value="">Leave unallocated</option></select></div></div></div><div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Create case</button></div></form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const reps = [
+      { id: 'R-101', name: 'Maya Chen', region: 'North', specialty: 'Housing and tenancy', active: 6, capacity: 10 },
+      { id: 'R-102', name: 'Idris Morgan', region: 'Central', specialty: 'Benefits and income', active: 8, capacity: 10 },
+      { id: 'R-103', name: 'Sofia Patel', region: 'South', specialty: 'Health and wellbeing', active: 4, capacity: 9 },
+      { id: 'R-104', name: 'Theo Bennett', region: 'Central', specialty: 'Employment', active: 5, capacity: 8 }
+    ];
+    const seedMembers = [
+      { id: 'MA-2041', name: 'Nora Ellis', email: 'nora.ellis@example.test', phone: '020 7946 0111', need: 'Housing and tenancy', status: 'Active' },
+      { id: 'MA-2042', name: 'Samir Okafor', email: 'samir.okafor@example.test', phone: '020 7946 0122', need: 'Benefits and income', status: 'Active' },
+      { id: 'MA-2043', name: 'Elena Brooks', email: 'elena.brooks@example.test', phone: '020 7946 0133', need: 'Health and wellbeing', status: 'Support paused' },
+      { id: 'MA-2044', name: 'Jonah Price', email: 'jonah.price@example.test', phone: '020 7946 0144', need: 'Employment', status: 'Active' },
+      { id: 'MA-2045', name: 'Amina Clarke', email: 'amina.clarke@example.test', phone: '020 7946 0155', need: 'Housing and tenancy', status: 'Active' },
+      { id: 'MA-2046', name: 'Leo Walsh', email: 'leo.walsh@example.test', phone: '020 7946 0166', need: 'Benefits and income', status: 'Active' }
+    ];
+    const seedCases = [
+      { id: 'C-1048', memberId: 'MA-2041', category: 'Housing and tenancy', summary: 'Review tenancy notice and agree next steps.', stage: 'In progress', priority: 'High', repId: 'R-101' },
+      { id: 'C-1049', memberId: 'MA-2042', category: 'Benefits and income', summary: 'Support with benefit appeal documentation.', stage: 'New', priority: 'High', repId: '' },
+      { id: 'C-1050', memberId: 'MA-2043', category: 'Health and wellbeing', summary: 'Coordinate access referral and follow-up.', stage: 'Waiting', priority: 'Standard', repId: 'R-103' },
+      { id: 'C-1051', memberId: 'MA-2044', category: 'Employment', summary: 'Prepare for workplace adjustments meeting.', stage: 'In progress', priority: 'Standard', repId: 'R-104' },
+      { id: 'C-1052', memberId: 'MA-2045', category: 'Housing and tenancy', summary: 'Urgent repair escalation and evidence pack.', stage: 'New', priority: 'High', repId: '' },
+      { id: 'C-1053', memberId: 'MA-2042', category: 'Benefits and income', summary: 'Check updated entitlement calculation.', stage: 'Waiting', priority: 'Standard', repId: 'R-102' }
+    ];
+    const seedUsers = [
+      { id: 'U-101', firstName: 'Alex', lastName: 'Marlow', email: 'alex.marlow@example.test', role: 'Administrator', repId: '', status: 'Active', lastLogin: 'Today, 09:12' },
+      { id: 'U-102', firstName: 'Priya', lastName: 'Dale', email: 'priya.dale@example.test', role: 'Caseworker', repId: '', status: 'Active', lastLogin: 'Yesterday, 16:40' },
+      { id: 'U-103', firstName: 'Maya', lastName: 'Chen', email: 'maya.chen@example.test', role: 'Representative', repId: 'R-101', status: 'Active', lastLogin: '2 days ago' },
+      { id: 'U-104', firstName: 'Idris', lastName: 'Morgan', email: 'idris.morgan@example.test', role: 'Representative', repId: 'R-102', status: 'Active', lastLogin: 'Today, 08:31' },
+      { id: 'U-105', firstName: 'Rowan', lastName: 'Hart', email: 'rowan.hart@example.test', role: 'Manager', repId: '', status: 'Active', lastLogin: 'Yesterday, 11:05' },
+      { id: 'U-106', firstName: 'Ellis', lastName: 'Stone', email: 'ellis.stone@example.test', role: 'Caseworker', repId: '', status: 'Inactive', lastLogin: '18 Nov 2026' }
+    ];
+    const PERMISSIONS = {
+      Administrator: { viewAll: true, register: true, create: true, allocate: true, update: true, audit: true, manage: true, reports: true },
+      Caseworker: { viewAll: true, register: true, create: true, allocate: true, update: true, audit: false, manage: false, reports: true },
+      Representative: { viewAll: false, register: false, create: false, allocate: false, update: true, audit: false, manage: false, reports: false },
+      Manager: { viewAll: true, register: false, create: false, allocate: true, update: true, audit: true, manage: false, reports: true }
+    };
+    let members = load('ma-members', seedMembers);
+    let cases = load('ma-cases', seedCases);
+    let users = load('ma-users', seedUsers);
+
+    function load(key, fallback) {
+      try { const value = JSON.parse(localStorage.getItem(key)); return Array.isArray(value) ? value : structuredClone(fallback); }
+      catch { return structuredClone(fallback); }
+    }
+    function save() {
+      localStorage.setItem('ma-members', JSON.stringify(members));
+      localStorage.setItem('ma-cases', JSON.stringify(cases));
+      localStorage.setItem('ma-users', JSON.stringify(users));
+    }
+    function initials(name) { return name.split(/\s+/).map(part => part[0]).join('').slice(0,2).toUpperCase(); }
+    function safe(value) { const node = document.createElement('span'); node.textContent = value ?? ''; return node.innerHTML; }
+    function person(id) { return members.find(member => member.id === id); }
+    function representative(id) { return reps.find(rep => rep.id === id); }
+    function toast(message) {
+      const el = document.getElementById('toast'); el.textContent = message; el.classList.add('show');
+      clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+    function nextId(prefix, collection, start) {
+      const highest = Math.max(start, ...collection.map(item => Number(item.id.split('-')[1]) || 0)); return `${prefix}-${highest + 1}`;
+    }
+
+    function renderAll() { renderMembers(); renderCases(); renderReps(); renderUsers(); renderMetrics(); populateSelects(); }
+    function renderMetrics() {
+      document.getElementById('memberCount').textContent = members.filter(m => m.status === 'Active').length;
+      document.getElementById('openCaseCount').textContent = cases.length;
+      const unallocated = cases.filter(c => !c.repId).length;
+      document.getElementById('unallocatedCount').textContent = unallocated;
+      document.getElementById('queueUnallocatedCount').textContent = unallocated;
+      document.getElementById('highPriorityCount').textContent = cases.filter(c => c.priority === 'High').length;
+      document.getElementById('repCount').textContent = reps.length;
+    }
+    function renderMembers() {
+      const query = document.getElementById('memberFilter').value.trim().toLowerCase();
+      const status = document.getElementById('memberStatusFilter').value;
+      const filtered = members.filter(m => (!query || `${m.name} ${m.id} ${m.email}`.toLowerCase().includes(query)) && (status === 'all' || m.status === status));
+      document.getElementById('memberResultCount').textContent = `${filtered.length} fictional member${filtered.length === 1 ? '' : 's'}`;
+      document.getElementById('memberRows').innerHTML = filtered.length ? filtered.map(m => {
+        const count = cases.filter(c => c.memberId === m.id).length;
+        return `<tr><td><div class="name-cell"><span class="initials">${initials(m.name)}</span><div><strong>${safe(m.name)}</strong><small>${safe(m.need)}</small></div></div></td><td>${safe(m.id)}</td><td><strong>${safe(m.email)}</strong><br><span class="muted">${safe(m.phone)}</span></td><td>${count}</td><td><span class="pill ${m.status === 'Active' ? 'green' : 'amber'}">${safe(m.status)}</span></td><td><button class="table-action" data-member="${m.id}">Open →</button></td></tr>`;
+      }).join('') : '<tr><td colspan="6" class="empty">No members match these filters.</td></tr>';
+    }
+    function renderCases() {
+      const stage = document.getElementById('caseFilter').value;
+      const filtered = cases.filter(c => stage === 'all' || c.stage === stage);
+      document.getElementById('caseList').innerHTML = filtered.length ? filtered.map(c => {
+        const member = person(c.memberId); const rep = representative(c.repId);
+        return `<article class="case-card"><div><h3>${safe(c.id)} · ${safe(member?.name || 'Unknown member')}</h3><p>${safe(c.summary)}</p><div class="case-meta"><span class="pill ${c.priority === 'High' ? 'red' : 'blue'}">${safe(c.priority)}</span><span class="pill">${safe(c.stage)}</span><span class="pill ${rep ? 'green' : 'amber'}">${rep ? safe(rep.name) : 'Unallocated'}</span></div></div><button class="table-action" data-case="${c.id}">Review →</button></article>`;
+      }).join('') : '<div class="empty">No cases match this stage.</div>';
+    }
+    function renderReps() {
+      document.getElementById('repGrid').innerHTML = reps.map(rep => `<article class="panel rep-card"><span class="initials">${initials(rep.name)}</span><h2>${safe(rep.name)}</h2><p>${safe(rep.region)} region · ${safe(rep.specialty)}</p><div class="capacity-label"><span>Active caseload</span><strong>${rep.active} / ${rep.capacity}</strong></div><div class="capacity"><span style="width:${Math.round(rep.active / rep.capacity * 100)}%"></span></div></article>`).join('');
+    }
+    function renderUsers() {
+      const query = document.getElementById('userFilter').value.trim().toLowerCase();
+      const role = document.getElementById('roleFilter').value; const status = document.getElementById('userStatusFilter').value;
+      const filtered = users.filter(u => (!query || `${u.firstName} ${u.lastName} ${u.email}`.toLowerCase().includes(query)) && (role === 'all' || u.role === role) && (status === 'all' || u.status === status));
+      document.getElementById('userResultCount').textContent = `${filtered.length} demo user${filtered.length === 1 ? '' : 's'}`;
+      document.getElementById('userRows').innerHTML = filtered.length ? filtered.map(u => {
+        const rep = representative(u.repId); const name = `${u.firstName} ${u.lastName}`;
+        return `<tr><td><div class="name-cell"><span class="initials">${initials(name)}</span><div><strong>${safe(name)}</strong><small>${safe(u.email)}</small></div></div></td><td><span class="pill blue">${safe(u.role)}</span></td><td>${rep ? `<strong>${safe(rep.name)}</strong><br><span class="muted">${safe(rep.id)}</span>` : '<span class="muted">Not associated</span>'}</td><td>${safe(u.lastLogin)}</td><td><span class="pill ${u.status === 'Active' ? 'green' : 'red'}">${safe(u.status)}</span></td><td><button class="table-action permission-manage" data-edit-user="${u.id}">Edit →</button></td></tr>`;
+      }).join('') : '<tr><td colspan="6" class="empty">No users match these filters.</td></tr>';
+      applyPermissions();
+    }
+    function renderMatrix() {
+      const columns = ['Administrator', 'Caseworker', 'Representative', 'Manager'];
+      const rows = [['View all cases','viewAll'],['Register members','register'],['Create cases','create'],['Allocate cases','allocate'],['Update assigned cases','update'],['View audit history','audit'],['Manage users','manage'],['View reports','reports']];
+      document.getElementById('permissionMatrix').innerHTML = ['<div class="matrix-head">Permission</div>', ...columns.map(c => `<div class="matrix-head">${c}</div>`), ...rows.flatMap(([label,key]) => [`<div>${label}</div>`, ...columns.map(c => `<div>${PERMISSIONS[c][key] ? '<span class="check">✓</span>' : '—'}</div>`)])].join('');
+    }
+    function populateSelects() {
+      const repOptions = reps.map(rep => `<option value="${rep.id}">${safe(rep.name)} · ${safe(rep.specialty)}</option>`).join('');
+      document.getElementById('userRep').innerHTML = '<option value="">No representative association</option>' + repOptions;
+      document.getElementById('caseRep').innerHTML = '<option value="">Leave unallocated</option>' + repOptions;
+      document.getElementById('caseMember').innerHTML = members.map(m => `<option value="${m.id}">${safe(m.name)} · ${safe(m.id)}</option>`).join('');
+    }
+
+    function showView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `${name}View`));
+      document.querySelectorAll('.nav button[data-view]').forEach(b => { const active = b.dataset.view === name; b.classList.toggle('active', active); active ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'); });
+      document.querySelector('main').focus?.(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav button[data-view]').forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
+
+    function applyPermissions() {
+      const role = document.getElementById('rolePreview').value; const p = PERMISSIONS[role];
+      document.querySelectorAll('.permission-register').forEach(el => el.disabled = !p.register);
+      document.querySelectorAll('.permission-create').forEach(el => el.disabled = !p.create);
+      document.querySelectorAll('.permission-manage').forEach(el => { el.disabled = !p.manage; el.hidden = !p.manage; });
+      const userNav = document.getElementById('userAdminNav'); userNav.hidden = !p.manage;
+      if (!p.manage && document.getElementById('usersView').classList.contains('active')) showView('members');
+      document.getElementById('rolePreview').title = `UI preview: ${role}. This is not authentication or security.`;
+    }
+    document.getElementById('rolePreview').addEventListener('change', () => { applyPermissions(); toast(`Previewing ${document.getElementById('rolePreview').value} controls — demo only`); });
+
+    function openDialog(id) { const dialog = document.getElementById(id); if (!dialog.open) dialog.showModal(); }
+    document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => { if (!button.disabled) openDialog(button.dataset.open); }));
+    document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+    document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); }));
+
+    document.getElementById('addUserButton').addEventListener('click', () => {
+      document.getElementById('userForm').reset(); document.getElementById('userId').value = ''; document.getElementById('userModalTitle').textContent = 'Add user'; document.getElementById('emailError').textContent = ''; openDialog('userModal');
+    });
+    document.getElementById('userRows').addEventListener('click', event => {
+      const button = event.target.closest('[data-edit-user]'); if (!button) return;
+      const u = users.find(item => item.id === button.dataset.editUser); if (!u) return;
+      document.getElementById('userId').value = u.id; document.getElementById('firstName').value = u.firstName; document.getElementById('lastName').value = u.lastName; document.getElementById('userEmail').value = u.email; document.getElementById('userRole').value = u.role; document.getElementById('userStatus').value = u.status; document.getElementById('userRep').value = u.repId; document.getElementById('userModalTitle').textContent = 'Edit user'; document.getElementById('emailError').textContent = ''; openDialog('userModal');
+    });
+    document.getElementById('userForm').addEventListener('submit', event => {
+      event.preventDefault(); const form = event.currentTarget; if (!form.reportValidity()) return;
+      const id = document.getElementById('userId').value; const email = document.getElementById('userEmail').value.trim().toLowerCase();
+      if (users.some(u => u.email.toLowerCase() === email && u.id !== id)) { document.getElementById('emailError').textContent = 'That email is already used by another demo user.'; document.getElementById('userEmail').focus(); return; }
+      const record = { id: id || nextId('U', users, 100), firstName: document.getElementById('firstName').value.trim(), lastName: document.getElementById('lastName').value.trim(), email, role: document.getElementById('userRole').value, repId: document.getElementById('userRep').value, status: document.getElementById('userStatus').value, lastLogin: id ? users.find(u => u.id === id).lastLogin : 'Never' };
+      if (id) users = users.map(u => u.id === id ? record : u); else users.push(record);
+      save(); renderUsers(); form.closest('dialog').close(); toast(id ? 'Demo user updated' : 'Demo user added');
+    });
+    document.getElementById('userEmail').addEventListener('input', () => document.getElementById('emailError').textContent = '');
+
+    document.getElementById('memberForm').addEventListener('submit', event => {
+      event.preventDefault(); if (!event.currentTarget.reportValidity()) return;
+      const member = { id: nextId('MA', members, 2040), name: `${document.getElementById('memberFirst').value.trim()} ${document.getElementById('memberLast').value.trim()}`, email: document.getElementById('memberEmail').value.trim().toLowerCase(), phone: document.getElementById('memberPhone').value.trim(), need: document.getElementById('memberNeed').value, status: 'Active' };
+      members.push(member); save(); renderAll(); event.currentTarget.reset(); event.currentTarget.closest('dialog').close(); toast(`${member.name} added to the demo`);
+    });
+    document.getElementById('caseForm').addEventListener('submit', event => {
+      event.preventDefault(); if (!event.currentTarget.reportValidity()) return;
+      const record = { id: nextId('C', cases, 1047), memberId: document.getElementById('caseMember').value, category: document.getElementById('caseCategory').value, summary: document.getElementById('caseSummary').value.trim(), stage: 'New', priority: document.getElementById('casePriority').value, repId: document.getElementById('caseRep').value };
+      cases.unshift(record); save(); renderAll(); event.currentTarget.reset(); event.currentTarget.closest('dialog').close(); showView('cases'); toast(`${record.id} created`);
+    });
+    document.getElementById('memberRows').addEventListener('click', event => { const button = event.target.closest('[data-member]'); if (button) toast(`${person(button.dataset.member)?.name}: profile detail is represented by this directory row`); });
+    document.getElementById('caseList').addEventListener('click', event => { const button = event.target.closest('[data-case]'); if (button) toast(`${button.dataset.case} opened in review mode (prototype)`); });
+
+    ['memberFilter','memberStatusFilter'].forEach(id => document.getElementById(id).addEventListener('input', renderMembers));
+    ['userFilter','roleFilter','userStatusFilter'].forEach(id => document.getElementById(id).addEventListener('input', renderUsers));
+    document.getElementById('caseFilter').addEventListener('input', renderCases);
+    document.getElementById('globalSearch').addEventListener('input', event => { document.getElementById('memberFilter').value = event.target.value; showView('members'); renderMembers(); });
+    document.getElementById('exportMembers').addEventListener('click', () => toast('Export is intentionally disabled in this public-data prototype'));
+    document.getElementById('resetDemo').addEventListener('click', () => {
+      if (!confirm('Reset all browser-only members, cases and users to the fictional starting data?')) return;
+      members = structuredClone(seedMembers); cases = structuredClone(seedCases); users = structuredClone(seedUsers); save(); renderAll(); toast('Fictional demo data reset');
+    });
+
+    renderMatrix(); renderAll(); applyPermissions();
+  </script>
+</body>
+</html>
