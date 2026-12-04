@@ -249,29 +249,29 @@
         </div>
         <div class="top-actions">
           <div class="role-preview">
-            <label for="rolePreview">Preview as</label>
-            <select id="rolePreview" title="Preview demo role">
-              <option>Administrator</option><option>Caseworker</option><option>Representative</option><option>Manager</option>
+            <label for="rolePreview">Role</label>
+            <select id="rolePreview" disabled title="Selected fictional user role">
+              <option>Administrator</option><option>Caseworker</option><option>Branch administrator</option><option>Branch secretary</option><option>Representative</option><option>Support companion</option><option>Manager</option><option>Regional officer</option><option>National officer</option>
             </select>
           </div>
-          <div class="role-preview"><label for="actorSelect">Demo actor</label><select id="actorSelect"></select></div>
+          <div class="role-preview"><label for="actorSelect">Preview as user</label><select id="actorSelect"></select></div>
         </div>
       </header>
 
       <main>
         <div class="demo-banner" role="note">
           <span aria-hidden="true">⚠</span>
-          <div><strong>Demonstration only.</strong> Role previews change visible controls in this browser; they do not authenticate users or secure data. A real service needs server-side identity, authorisation and audit logging. Do not enter real member information. This version starts with new fictional case data.</div>
+          <div><strong>Demonstration only.</strong> Switch fictional users to demonstrate branch and case isolation. All data remains in the browser; this is not real security. A real service needs server-side identity, authorisation and audit logging. Do not enter real member information. Existing fictional case records are retained.</div>
         </div>
 
-        <section class="view active" id="membersView" aria-labelledby="membersTitle">
+        <div id="scopeSummary" class="form-note" style="margin:0 0 16px"></div><section class="view active" id="membersView" aria-labelledby="membersTitle">
           <div class="page-head">
             <div><p class="eyebrow">Member workspace</p><h1 id="membersTitle">Members</h1><p class="subhead">Start with the person: find their record, understand their needs, then open or follow up a case.</p></div>
             <div class="actions"><button class="btn" id="exportMembers">Export demo list</button><button class="btn primary permission-register" data-open="memberModal">＋ Add member</button></div>
           </div>
           <div class="metrics">
             <div class="metric"><span class="label">Active members</span><strong id="memberCount">0</strong><small>Fictional records</small></div>
-            <div class="metric"><span class="label">Open cases</span><strong id="openCaseCount">0</strong><small>Across all teams</small></div>
+            <div class="metric"><span class="label">Open cases</span><strong id="openCaseCount">0</strong><small>Within your permitted records</small></div>
             <div class="metric"><span class="label">Awaiting allocation</span><strong id="unallocatedCount">0</strong><small>Needs attention</small></div>
             <div class="metric"><span class="label">Due this week</span><strong id="dueCount">0</strong><small>Case deadlines</small></div>
           </div>
@@ -300,8 +300,8 @@
           <div class="page-head"><div><p class="eyebrow">Administration</p><h1 id="usersTitle">Users</h1><p class="subhead">Create and maintain prototype access profiles without mixing system users with representatives.</p></div><div class="actions"><button class="btn" id="resetDemo">Reset fictional data</button><button class="btn primary permission-manage" id="addUserButton">＋ Add user</button></div></div>
           <div class="security-card"><span aria-hidden="true">🔒</span><div><h3>Demo permissions are not real security</h3><p>These roles only alter the interface. Production must verify identity and permissions on a trusted server, protect member data, log administrative changes and manage sessions securely.</p></div></div>
           <div class="panel">
-            <div class="panel-head"><div><h2>User directory</h2><span class="muted" id="userResultCount"></span></div><div class="filters"><input id="userFilter" type="search" placeholder="Search users…"><select id="roleFilter"><option value="all">All roles</option><option>Administrator</option><option>Caseworker</option><option>Representative</option><option>Manager</option></select><select id="userStatusFilter"><option value="all">All statuses</option><option>Active</option><option>Inactive</option></select></div></div>
-            <div class="table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Representative association</th><th>Last sign-in</th><th>Status</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div>
+            <div class="panel-head"><div><h2>User directory</h2><span class="muted" id="userResultCount"></span></div><div class="filters"><input id="userFilter" type="search" placeholder="Search users…"><select id="roleFilter"><option value="all">All roles</option><option>Administrator</option><option>Caseworker</option><option>Branch administrator</option><option>Branch secretary</option><option>Representative</option><option>Support companion</option><option>Manager</option><option>Regional officer</option><option>National officer</option></select><select id="userStatusFilter"><option value="all">All statuses</option><option>Active</option><option>Inactive</option></select></div></div>
+            <div class="table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Access scope</th><th>Last sign-in</th><th>Status</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div>
           </div>
           <div class="panel" style="margin-top:18px"><div class="panel-head"><div><h2>Role preview matrix</h2><span class="muted">For conversation and testing only</span></div></div><div class="table-wrap"><div class="matrix" id="permissionMatrix"></div></div></div>
         </section>
@@ -317,10 +317,10 @@
         <div class="field"><label for="firstName">First name</label><input id="firstName" required maxlength="50" autocomplete="off"></div>
         <div class="field"><label for="lastName">Last name</label><input id="lastName" required maxlength="50" autocomplete="off"></div>
         <div class="field full"><label for="userEmail">Email address</label><input id="userEmail" type="email" required maxlength="254" placeholder="name@example.test" autocomplete="off"><div class="field-error" id="emailError" aria-live="polite"></div></div>
-        <div class="field"><label for="userRole">Role</label><select id="userRole" required><option>Administrator</option><option>Caseworker</option><option>Representative</option><option>Manager</option></select></div>
+        <div class="field"><label for="userRole">Role</label><select id="userRole" required><option>Administrator</option><option>Caseworker</option><option>Branch administrator</option><option>Branch secretary</option><option>Representative</option><option>Support companion</option><option>Manager</option><option>Regional officer</option><option>National officer</option></select></div>
         <div class="field"><label for="userStatus">Status</label><select id="userStatus"><option>Active</option><option>Inactive</option></select></div>
         <div class="field full"><label for="userRep">Representative association <span class="muted">(optional)</span></label><select id="userRep"><option value="">No representative association</option></select><small>Link a login to a representative record only when that person also provides member representation.</small></div>
-        <div class="form-note">No invitation is sent and no account is created. This form updates browser-only demonstration data.</div>
+        <div class="field full" id="branchAccessField"><label>Authorised branches</label><div id="userBranchAccess"></div></div><div class="field full" id="sectorAccessField"><label for="userSectorAccess">Authorised sectors</label><select id="userSectorAccess" multiple size="6"></select><label><input type="checkbox" id="userNational" style="width:auto"> All sectors (explicit national remit)</label></div><div class="form-note">No invitation is sent and no account is created. This form updates browser-only demonstration data.</div>
       </div></div>
       <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Save user</button></div>
     </form>
@@ -352,15 +352,29 @@
       { id: 'U-105', firstName: 'Rowan', lastName: 'Hart', email: 'rowan.hart@example.test', role: 'Manager', repId: '', status: 'Active', lastLogin: 'Yesterday, 11:05' },
       { id: 'U-106', firstName: 'Ellis', lastName: 'Stone', email: 'ellis.stone@example.test', role: 'Caseworker', repId: '', status: 'Inactive', lastLogin: '18 Nov 2026' }
     ];
+    seedUsers.push(
+      {id:'U-107',firstName:'Sofia',lastName:'Patel',email:'sofia.patel@example.test',role:'Support companion',repId:'R-103',status:'Active',lastLogin:'Never'},
+      {id:'U-108',firstName:'Morgan',lastName:'Bell',email:'morgan.bell@example.test',role:'Branch administrator',repId:'',status:'Active',lastLogin:'Never'},
+      {id:'U-109',firstName:'Taylor',lastName:'Reed',email:'taylor.reed@example.test',role:'National officer',repId:'',status:'Active',lastLogin:'Never'},
+      {id:'U-110',firstName:'Jamie',lastName:'Ford',email:'jamie.ford@example.test',role:'National officer',repId:'',status:'Active',lastLogin:'Never'},
+      {id:'U-111',firstName:'Robin',lastName:'West',email:'robin.west@example.test',role:'Branch secretary',repId:'',status:'Active',lastLogin:'Never'},
+      {id:'U-112',firstName:'Charlie',lastName:'Lane',email:'charlie.lane@example.test',role:'Regional officer',repId:'',status:'Active',lastLogin:'Never'});
+    const demoScopes={'U-102':{branchAccess:['Demo Branch A']},'U-105':{branchAccess:['Demo Branch A','Demo Branch B']},'U-108':{branchAccess:['Demo Branch B']},'U-109':{sectorAccess:['Finance and Legal']},'U-110':{nationalAccess:true},'U-111':{branchAccess:['Demo Branch A']},'U-112':{branchAccess:['Demo Branch B']}};
+    function normaliseUser(u){return {branchAccess:[],sectorAccess:[],nationalAccess:false,...(demoScopes[u.id]||{}),...u};}
     const PERMISSIONS = {
-      Administrator: { viewAll: true, register: true, create: true, allocate: true, update: true, audit: true, manage: true, reports: true },
-      Caseworker: { viewAll: true, register: true, create: true, allocate: true, update: true, audit: false, manage: false, reports: true },
-      Representative: { viewAll: false, register: false, create: false, allocate: false, update: true, audit: false, manage: false, reports: false },
-      Manager: { viewAll: true, register: false, create: false, allocate: true, update: true, audit: true, manage: false, reports: true }
+      Administrator:{register:false,create:false,allocate:false,update:false,audit:true,manage:true,manageReps:true,reports:false},
+      Caseworker:{register:true,create:true,allocate:true,update:true,audit:false,manage:false,reports:true},
+      'Branch administrator':{register:true,create:true,allocate:true,update:true,audit:true,manage:false,reports:true},
+      'Branch secretary':{register:true,create:true,allocate:true,update:true,audit:true,manage:false,reports:true},
+      Representative:{register:false,create:false,allocate:false,update:true,audit:false,manage:false,reports:false},
+      'Support companion':{register:false,create:false,allocate:false,update:true,audit:false,manage:false,reports:false},
+      Manager:{register:false,create:false,allocate:true,update:true,audit:true,manage:false,reports:true},
+      'Regional officer':{register:false,create:false,allocate:true,update:true,audit:true,manage:false,reports:true},
+      'National officer':{register:false,create:false,allocate:true,update:true,audit:true,manage:false,reports:true}
     };
     let members = load('ma-v5-members', seedMembers);
     let cases = load('ma-v5-cases', seedCases);
-    let users = load('ma-users', seedUsers);
+    const previousUsers=load('ma-users',seedUsers);let users=load('ma-v6-users',[...previousUsers,...seedUsers.filter(u=>!previousUsers.some(p=>p.id===u.id))].map(normaliseUser)).map(normaliseUser);let activeUserId=users.find(u=>u.id==='U-102'&&u.status==='Active')?.id||users.find(u=>u.status==='Active')?.id||'';
     let audit = load('ma-v5-audit', []);
 
     function load(key, fallback) {
@@ -370,7 +384,7 @@
     function save() {
       localStorage.setItem('ma-v5-members', JSON.stringify(members));
       localStorage.setItem('ma-v5-cases', JSON.stringify(cases));
-      localStorage.setItem('ma-users', JSON.stringify(users)); localStorage.setItem('ma-v5-audit', JSON.stringify(audit)); localStorage.setItem('ma-v5-reps', JSON.stringify(reps));
+      localStorage.setItem('ma-v6-users', JSON.stringify(users)); localStorage.setItem('ma-v5-audit', JSON.stringify(audit)); localStorage.setItem('ma-v5-reps', JSON.stringify(reps));
     }
     function initials(name) { return name.split(/\s+/).map(part => part[0]).join('').slice(0,2).toUpperCase(); }
     function safe(value) { const node = document.createElement('span'); node.textContent = value ?? ''; return node.innerHTML; }
@@ -384,61 +398,62 @@
       const highest = Math.max(start, ...collection.map(item => Number(item.id.split('-')[1]) || 0)); return `${prefix}-${highest + 1}`;
     }
 
-    function renderAll() { renderMembers(); renderCases(); renderReps(); renderUsers(); renderMetrics(); populateSelects(); renderReports(); renderAudit(); applyPermissions(); }
+    function renderAll() { if(!currentUser())activeUserId=users.find(u=>u.status==='Active')?.id||'';populateSelects();renderMembers();renderCases();renderReps();renderUsers();renderMetrics();renderReports();renderAudit();applyPermissions(); }
     function renderMetrics() {
-      document.getElementById('memberCount').textContent = members.filter(m => m.status === 'Active').length;
-      document.getElementById('openCaseCount').textContent = cases.filter(c=>c.status!=='Closed').length; const now = new Date().toISOString().slice(0,10); const week = new Date(Date.now()+7*86400000).toISOString().slice(0,10); document.getElementById('dueCount').textContent=cases.filter(c=>c.status!=='Closed'&&c.deadline>=now&&c.deadline<=week).length;
-      const unallocated = cases.filter(c => !c.repId && c.status!=='Closed').length;
+      document.getElementById('memberCount').textContent = visibleMembers().filter(m => m.status === 'Active').length;
+      document.getElementById('openCaseCount').textContent = visibleCases().filter(c=>c.status!=='Closed').length; const now = new Date().toISOString().slice(0,10); const week = new Date(Date.now()+7*86400000).toISOString().slice(0,10); document.getElementById('dueCount').textContent=visibleCases().filter(c=>c.status!=='Closed'&&c.deadline>=now&&c.deadline<=week).length;
+      const unallocated = visibleCases().filter(c => !c.repId && c.status!=='Closed').length;
       document.getElementById('unallocatedCount').textContent = unallocated;
       document.getElementById('queueUnallocatedCount').textContent = unallocated;
-      document.getElementById('highPriorityCount').textContent = cases.filter(c => ['High','Urgent'].includes(c.priority)&&c.status!=='Closed').length;
-      document.getElementById('repCount').textContent = reps.length;
+      document.getElementById('highPriorityCount').textContent = visibleCases().filter(c => ['High','Urgent'].includes(c.priority)&&c.status!=='Closed').length;
+      document.getElementById('repCount').textContent = visibleReps().length;
     }
     function renderMembers() {
       const query = document.getElementById('memberFilter').value.trim().toLowerCase();
       const status = document.getElementById('memberStatusFilter').value;
-      const filtered = members.filter(m => (!query || `${m.name} ${m.id} ${m.email} ${m.employer} ${m.sector}`.toLowerCase().includes(query)) && (status === 'all' || m.status === status));
+      const filtered = visibleMembers().filter(m => (!query || `${m.name} ${m.id} ${m.email} ${m.employer} ${m.sector}`.toLowerCase().includes(query)) && (status === 'all' || m.status === status));
       document.getElementById('memberResultCount').textContent = `${filtered.length} fictional member${filtered.length === 1 ? '' : 's'}`;
       document.getElementById('memberRows').innerHTML = filtered.length ? filtered.map(m => {
-        const count = cases.filter(c => c.memberId === m.id).length;
+        const count = visibleCases().filter(c => c.memberId === m.id).length;
         return `<tr><td><div class="name-cell"><span class="initials">${initials(m.name)}</span><div><strong>${safe(m.name)}</strong><small>${safe(m.employer)} · ${safe(m.sector)}</small></div></div></td><td>${safe(m.id)}</td><td><strong>${safe(m.email)}</strong><br><span class="muted">${safe(m.phone)}</span></td><td>${count}</td><td><span class="pill ${m.status === 'Active' ? 'green' : 'amber'}">${safe(m.status)}</span></td><td><button class="table-action" data-member="${m.id}">Open →</button></td></tr>`;
       }).join('') : '<tr><td colspan="6" class="empty">No members match these filters.</td></tr>';
     }
     function renderCases() {
       const stage = document.getElementById('caseFilter').value;
-      const sector = document.getElementById('caseSectorFilter').value; const filtered = cases.filter(c => (stage === 'all' || c.status === stage) && (sector === 'all' || c.sector === sector));
+      const sector = document.getElementById('caseSectorFilter').value; const filtered = visibleCases().filter(c => (stage === 'all' || c.status === stage) && (sector === 'all' || c.sector === sector));
       document.getElementById('caseList').innerHTML = filtered.length ? filtered.map(c => {
         const member = person(c.memberId); const rep = representative(c.repId);
         return `<article class="case-card"><div><h3>${safe(c.id)} · ${safe(member?.name || 'Unknown member')}</h3><p>${safe(c.category)} · ${safe(c.sector)}<br>${safe(c.summary)}</p><div class="case-meta"><span class="pill ${c.priority === 'High' ? 'red' : 'blue'}">${safe(c.priority)}</span><span class="pill">${safe(c.status)} · ${safe(c.stage)}</span><span class="pill ${rep ? 'green' : 'amber'}">${rep ? safe(rep.name) : 'Unallocated'}</span></div></div><button class="table-action" data-case="${c.id}">Review →</button></article>`;
       }).join('') : '<div class="empty">No cases match this stage.</div>';
     }
     function renderReps() {
-      document.getElementById('repGrid').innerHTML = reps.map(r=>{const n=cases.filter(c=>c.repId===r.id&&c.status!=='Closed').length;return '<article class="panel rep-card"><span class="initials">'+initials(r.name)+'</span><h2>'+safe(r.name)+'</h2><p>'+safe(r.type||'Representative')+' · '+safe(r.specialty)+'<br>'+safe((r.zones||[]).join(', '))+'</p><p>'+safe(r.active?'Active':'Inactive')+' · '+n+' open cases</p><button class="table-action" data-edit-rep="'+r.id+'">Edit →</button></article>';}).join('');
+      document.getElementById('repGrid').innerHTML = visibleReps().map(r=>{const n=visibleCases().filter(c=>c.repId===r.id&&c.status!=='Closed').length;return '<article class="panel rep-card"><span class="initials">'+initials(r.name)+'</span><h2>'+safe(r.name)+'</h2><p>'+safe(r.type||'Representative')+' · '+safe(r.specialty)+'<br>'+safe(repCoverage(r).join(', '))+'</p><p>'+safe(r.active?'Active':'Inactive')+' · '+n+' visible open cases</p>'+(permission('manageReps')?'<button class="table-action" data-edit-rep="'+r.id+'">Edit →</button>':'')+'</article>';}).join('');
     }
     function renderUsers() {
       const query = document.getElementById('userFilter').value.trim().toLowerCase();
       const role = document.getElementById('roleFilter').value; const status = document.getElementById('userStatusFilter').value;
-      const filtered = users.filter(u => (!query || `${u.firstName} ${u.lastName} ${u.email}`.toLowerCase().includes(query)) && (role === 'all' || u.role === role) && (status === 'all' || u.status === status));
+      const filtered = (permission('manage')?users:[]).filter(u => (!query || `${u.firstName} ${u.lastName} ${u.email}`.toLowerCase().includes(query)) && (role === 'all' || u.role === role) && (status === 'all' || u.status === status));
       document.getElementById('userResultCount').textContent = `${filtered.length} demo user${filtered.length === 1 ? '' : 's'}`;
       document.getElementById('userRows').innerHTML = filtered.length ? filtered.map(u => {
         const rep = representative(u.repId); const name = `${u.firstName} ${u.lastName}`;
-        return `<tr><td><div class="name-cell"><span class="initials">${initials(name)}</span><div><strong>${safe(name)}</strong><small>${safe(u.email)}</small></div></div></td><td><span class="pill blue">${safe(u.role)}</span></td><td>${rep ? `<strong>${safe(rep.name)}</strong><br><span class="muted">${safe(rep.id)}</span>` : '<span class="muted">Not associated</span>'}</td><td>${safe(u.lastLogin)}</td><td><span class="pill ${u.status === 'Active' ? 'green' : 'red'}">${safe(u.status)}</span></td><td><button class="table-action permission-manage" data-edit-user="${u.id}">Edit →</button></td></tr>`;
+        return `<tr><td><div class="name-cell"><span class="initials">${initials(name)}</span><div><strong>${safe(name)}</strong><small>${safe(u.email)}</small></div></div></td><td><span class="pill blue">${safe(u.role)}</span></td><td>${safe(scopeText(u))}</td><td>${safe(u.lastLogin)}</td><td><span class="pill ${u.status === 'Active' ? 'green' : 'red'}">${safe(u.status)}</span></td><td><button class="table-action permission-manage" data-edit-user="${u.id}">Edit →</button></td></tr>`;
       }).join('') : '<tr><td colspan="6" class="empty">No users match these filters.</td></tr>';
       applyPermissions();
     }
     function renderMatrix() {
       const columns = ['Administrator', 'Caseworker', 'Representative', 'Manager'];
-      const rows = [['View all cases','viewAll'],['Register members','register'],['Create cases','create'],['Allocate cases','allocate'],['Update assigned cases','update'],['View audit history','audit'],['Manage users','manage'],['View reports','reports']];
+      const rows = [['Manage representative directory','manageReps'],['Register members','register'],['Create cases','create'],['Allocate cases','allocate'],['Update assigned cases','update'],['View audit history','audit'],['Manage users','manage'],['View reports','reports']];
       document.getElementById('permissionMatrix').innerHTML = ['<div class="matrix-head">Permission</div>', ...columns.map(c => `<div class="matrix-head">${c}</div>`), ...rows.flatMap(([label,key]) => [`<div>${label}</div>`, ...columns.map(c => `<div>${PERMISSIONS[c][key] ? '<span class="check">✓</span>' : '—'}</div>`)])].join('');
     }
     function populateSelects() {
-      const repOptions = reps.map(rep => `<option value="${rep.id}">${safe(rep.name)} · ${safe(rep.specialty)}</option>`).join('');
+      const repOptions = (permission('manage')?reps:visibleReps()).map(rep => `<option value="${rep.id}">${safe(rep.name)} · ${safe(rep.specialty)}</option>`).join('');
       document.getElementById('userRep').innerHTML = '<option value="">No representative association</option>' + repOptions;
-      document.getElementById('caseRep').innerHTML = '<option value="">Leave unallocated</option>' + repOptions;
-      document.getElementById('caseMember').innerHTML = members.map(m => `<option value="${m.id}">${safe(m.name)} · ${safe(m.id)}</option>`).join(''); const actor=document.getElementById('actorSelect'); const prev=actor.value; actor.innerHTML=users.filter(u=>u.status==='Active').map(u=>`<option value="${u.id}">${safe(u.firstName+' '+u.lastName)}</option>`).join(''); if(users.some(u=>u.id===prev&&u.status==='Active'))actor.value=prev; const rr=document.getElementById('reportRep');const old=rr.value;rr.innerHTML='<option value="All">All</option><option value="Unallocated">Unallocated</option>'+reps.map(r=>`<option value="${r.id}">${safe(r.name)}</option>`).join(''); if([...rr.options].some(o=>o.value===old))rr.value=old;
+      document.getElementById('caseRep').innerHTML = '<option value="">Leave unallocated</option>';
+      document.getElementById('caseMember').innerHTML = visibleMembers().map(m => `<option value="${m.id}">${safe(m.name)} · ${safe(m.id)}</option>`).join(''); const actor=document.getElementById('actorSelect'); actor.innerHTML=users.filter(u=>u.status==='Active').map(u=>`<option value="${u.id}">${safe(u.firstName+' '+u.lastName+' · '+u.role)}</option>`).join('');actor.value=activeUserId; const rr=document.getElementById('reportRep');const old=rr.value;rr.innerHTML='<option value="All">All</option><option value="Unallocated">Unallocated</option>'+visibleReps().map(r=>`<option value="${r.id}">${safe(r.name)}</option>`).join(''); if([...rr.options].some(o=>o.value===old))rr.value=old;
     }
 
     function showView(name) {
+      if((name==='users'&&!permission('manage'))||(name==='reports'&&!permission('reports'))||(name==='audit'&&!permission('audit')))name='members';
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `${name}View`));
       document.querySelectorAll('.nav button[data-view]').forEach(b => { const active = b.dataset.view === name; b.classList.toggle('active', active); active ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'); });
       document.querySelector('main').focus?.(); window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -446,15 +461,15 @@
     document.querySelectorAll('.nav button[data-view]').forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
 
     function applyPermissions() {
-      const role = document.getElementById('rolePreview').value; const p = PERMISSIONS[role];
+      const u=currentUser(),role=u?.role||'',p=policy(u);document.getElementById('rolePreview').value=role;document.getElementById('scopeSummary').textContent='Current access: '+(u?u.firstName+' '+u.lastName+' · '+role+' · '+scopeText(u):'No active account');
       document.querySelectorAll('.permission-register').forEach(el => el.disabled = !p.register);
       document.querySelectorAll('.permission-create').forEach(el => el.disabled = !p.create);
       document.querySelectorAll('.permission-manage').forEach(el => { el.disabled = !p.manage; el.hidden = !p.manage; });
       const userNav = document.getElementById('userAdminNav'); userNav.hidden = !p.manage; document.getElementById('auditNav').hidden=!p.audit; document.querySelector('[data-view="reports"]').hidden=!p.reports; if((!p.audit&&document.getElementById('auditView').classList.contains('active'))||(!p.reports&&document.getElementById('reportsView').classList.contains('active'))) showView('members');
-      document.getElementById('addRepButton').disabled=!p.allocate; if (!p.manage && document.getElementById('usersView').classList.contains('active')) showView('members');
+      document.getElementById('addRepButton').disabled=!p.manageReps; if (!p.manage && document.getElementById('usersView').classList.contains('active')) showView('members');
       document.getElementById('rolePreview').title = `UI preview: ${role}. This is not authentication or security.`;
     }
-    document.getElementById('rolePreview').addEventListener('change', () => { applyPermissions(); toast(`Previewing ${document.getElementById('rolePreview').value} controls — demo only`); });
+    document.getElementById('actorSelect').addEventListener('change',e=>{const id=e.target.value;if(!users.some(u=>u.id===id&&u.status==='Active'))return;activeUserId=id;document.querySelectorAll('dialog[open]').forEach(d=>d.close());['globalSearch','memberFilter','auditFilter','reportEmployer'].forEach(k=>document.getElementById(k).value='');['caseFilter','caseSectorFilter','memberStatusFilter'].forEach(k=>document.getElementById(k).value='all');['reportSector','reportCategory','reportStatus','reportBranch','reportRep'].forEach(k=>document.getElementById(k).value='All');renderAll();showView('members');toast('Now previewing '+currentUser()?.firstName+' · demo only');});
 
     function openDialog(id) { const dialog = document.getElementById(id); if (!dialog.open) dialog.showModal(); }
     document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => { if (!button.disabled) { if(button.dataset.open==='memberModal') editMember(); else openDialog(button.dataset.open); } }));
@@ -462,47 +477,68 @@
     document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); }));
 
     document.getElementById('addUserButton').addEventListener('click', () => {
-      document.getElementById('userForm').reset(); document.getElementById('userId').value = ''; document.getElementById('userModalTitle').textContent = 'Add user'; document.getElementById('emailError').textContent = ''; openDialog('userModal');
+      if(!permission('manage'))return;document.getElementById('userForm').reset();fillAccess();document.getElementById('userId').value = ''; document.getElementById('userModalTitle').textContent = 'Add user'; document.getElementById('emailError').textContent = ''; openDialog('userModal');
     });
     document.getElementById('userRows').addEventListener('click', event => {
-      const button = event.target.closest('[data-edit-user]'); if (!button) return;
+      const button = event.target.closest('[data-edit-user]'); if (!button||!permission('manage')) return;
       const u = users.find(item => item.id === button.dataset.editUser); if (!u) return;
-      document.getElementById('userId').value = u.id; document.getElementById('firstName').value = u.firstName; document.getElementById('lastName').value = u.lastName; document.getElementById('userEmail').value = u.email; document.getElementById('userRole').value = u.role; document.getElementById('userStatus').value = u.status; document.getElementById('userRep').value = u.repId; document.getElementById('userModalTitle').textContent = 'Edit user'; document.getElementById('emailError').textContent = ''; openDialog('userModal');
+      document.getElementById('userId').value = u.id; document.getElementById('firstName').value = u.firstName; document.getElementById('lastName').value = u.lastName; document.getElementById('userEmail').value = u.email; document.getElementById('userRole').value = u.role; document.getElementById('userStatus').value = u.status; document.getElementById('userRep').value = u.repId;fillAccess(u); document.getElementById('userModalTitle').textContent = 'Edit user'; document.getElementById('emailError').textContent = ''; openDialog('userModal');
     });
     document.getElementById('userForm').addEventListener('submit', event => {
-      event.preventDefault(); const form = event.currentTarget; if (!form.reportValidity()) return;
+      event.preventDefault(); const form = event.currentTarget; if (!permission('manage')||!form.reportValidity()) return;
       const id = document.getElementById('userId').value; const email = document.getElementById('userEmail').value.trim().toLowerCase();
       if (users.some(u => u.email.toLowerCase() === email && u.id !== id)) { document.getElementById('emailError').textContent = 'That email is already used by another demo user.'; document.getElementById('userEmail').focus(); return; }
-      const record = { id: id || nextId('U', users, 100), firstName: document.getElementById('firstName').value.trim(), lastName: document.getElementById('lastName').value.trim(), email, role: document.getElementById('userRole').value, repId: document.getElementById('userRep').value, status: document.getElementById('userStatus').value, lastLogin: id ? users.find(u => u.id === id).lastLogin : 'Never' };
+      const record = { id: id || nextId('U', users, 100), firstName: document.getElementById('firstName').value.trim(), lastName: document.getElementById('lastName').value.trim(), email, role: document.getElementById('userRole').value, repId: document.getElementById('userRep').value, status: document.getElementById('userStatus').value, lastLogin: id ? users.find(u => u.id === id).lastLogin : 'Never',branchAccess:branchRoles.includes(value('userRole'))?[...document.querySelectorAll('[name="userBranch"]:checked')].map(x=>x.value):[],sectorAccess:value('userRole')==='National officer'?[...$('userSectorAccess').selectedOptions].map(x=>x.value):[],nationalAccess:value('userRole')==='National officer'&&$('userNational').checked};if(isRepUser(record)&&!record.repId){toast('Associate a representative before saving');return;}if(isRepUser(record)&&users.some(u=>u.id!==id&&u.status==='Active'&&isRepUser(u)&&u.repId===record.repId)){toast('Representative already has an active demo account');return;}if(!isRepUser(record))record.repId='';if(record.id===activeUserId&&(record.status!=='Active'||record.role!=='Administrator')){toast('Keep the current administrator active; switch accounts before changing it.');return;}
       logChange('USER',record.id,id?users.find(u=>u.id===id):null,record); if (id) users = users.map(u => u.id === id ? record : u); else users.push(record);
       save(); renderAll(); form.closest('dialog').close(); toast(id ? 'Demo user updated' : 'Demo user added');
     });
+    function fillAccess(u){const list=u?.branchAccess||[];$('userBranchAccess').innerHTML=Object.keys(branches).map(b=>'<label style="display:block;margin:5px 0"><input type="checkbox" name="userBranch" style="width:auto" value="'+safe(b)+'" '+(list.includes(b)?'checked':'')+'> '+safe(b)+'</label>').join('');$('userSectorAccess').innerHTML=sectors.map(x=>'<option '+((u?.sectorAccess||[]).includes(x)?'selected':'')+'>'+safe(x)+'</option>').join('');$('userNational').checked=!!u?.nationalAccess;updateAccessFields();}
+    function updateAccessFields(){const role=value('userRole');$('branchAccessField').hidden=!branchRoles.includes(role);$('sectorAccessField').hidden=role!=='National officer';$('userRep').disabled=!repRoles.includes(role);if(!repRoles.includes(role))$('userRep').value='';}
+    document.getElementById('userRole').addEventListener('change',updateAccessFields);
     document.getElementById('userEmail').addEventListener('input', () => document.getElementById('emailError').textContent = '');
 
 
     const $=id=>document.getElementById(id);
     const value=id=>$(id).value.trim();
     const set=(id,v)=>$(id).value=v??'';
-    const permission=key=>PERMISSIONS[$('rolePreview').value][key];
+
+    const branchRoles=['Caseworker','Branch administrator','Branch secretary','Manager','Regional officer'];
+    const repRoles=['Representative','Support companion'];
+    function currentUser(){return users.find(u=>u.id===activeUserId&&u.status==='Active');}
+    function policy(u){return u?.status==='Active'?(PERMISSIONS[u.role]||{}):{};}
+    function permission(key){return !!policy(currentUser())[key];}
+    function isBranchUser(u){return !!u&&branchRoles.includes(u.role);}
+    function isRepUser(u){return !!u&&repRoles.includes(u.role);}
+    function scopeAllows(u,branch,sector){if(!u||u.status!=='Active')return false;if(isBranchUser(u))return (u.branchAccess||[]).includes(branch);if(u.role==='National officer')return u.nationalAccess===true||(u.sectorAccess||[]).includes(sector);return false;}
+    function canSeeCase(u,c){return !!u&&u.status==='Active'&&!!c&&(isRepUser(u)?!!u.repId&&c.repId===u.repId:scopeAllows(u,c.branch,c.sector));}
+    function canSeeMember(u,m,allCases=cases){return !!u&&u.status==='Active'&&!!m&&(isRepUser(u)?allCases.some(c=>c.memberId===m.id&&canSeeCase(u,c)):scopeAllows(u,m.branch,m.sector));}
+    function visibleCases(){return cases.filter(c=>canSeeCase(currentUser(),c));}
+    function visibleMembers(){return members.filter(m=>canSeeMember(currentUser(),m));}
+    function allowedBranches(u){return isBranchUser(u)?(u.branchAccess||[]):u?.role==='National officer'?Object.keys(branches):[];}
+    function visibleReps(){const u=currentUser();if(!u)return [];if(u.role==='Administrator')return reps;if(isRepUser(u))return reps.filter(r=>r.id===u.repId);if(u.role==='National officer')return u.nationalAccess?reps:reps.filter(r=>visibleCases().some(c=>c.repId===r.id||(r.zones||[]).includes(c.branch+'|'+c.zone)));return reps.filter(r=>(r.zones||[]).some(z=>allowedBranches(u).includes(z.split('|')[0]))||visibleCases().some(c=>c.repId===r.id));}
+    function repCoverage(r){const u=currentUser();return (r.zones||[]).filter(z=>u?.role==='Administrator'||isRepUser(u)&&r.id===u.repId||isBranchUser(u)&&allowedBranches(u).includes(z.split('|')[0])||u?.role==='National officer'&&(u.nationalAccess||visibleCases().some(c=>z===c.branch+'|'+c.zone)));}
+    function scopeText(u){if(!u)return 'No active account';if(isRepUser(u))return u.repId?'Allocated cases only · '+(representative(u.repId)?.name||u.repId):'No linked representative · no case access';if(isBranchUser(u))return (u.branchAccess||[]).join(' · ')||'No branch access granted';if(u.role==='National officer')return u.nationalAccess?'All sectors (explicit national remit)':(u.sectorAccess||[]).join(' · ')||'No sector access granted';return 'System administration only · no member or case access';}
+    function canSeeAudit(u,a){if(!policy(u).audit)return false;if(u.role==='Administrator')return ['USER','REPRESENTATIVE'].includes(a.entity);if(a.entity==='CASE_RECORD')return canSeeCase(u,cases.find(c=>c.id===a.id));if(a.entity==='MEMBER'){const m=person(a.id);return canSeeMember(u,m)&&!!a.scope&&scopeAllows(u,a.scope.branch,a.scope.sector)&&(!a.previousScope||scopeAllows(u,a.previousScope.branch,a.previousScope.sector));}return false;}
+
     function logChange(entity,id,before,after){
       const changes=Object.keys(after).filter(k=>(before?.[k]??null)!==(after[k]??null) && JSON.stringify(before?.[k]??null)!==JSON.stringify(after[k]??null)).map(k=>({attributeName:k,oldValue:before?.[k]??null,newValue:after[k]??null}));
-      if(changes.length){const actor=users.find(u=>u.id===$('actorSelect').value);audit.unshift({auditId:Date.now()+'-'+Math.random().toString(36).slice(2,7),entity,id,operation:before?'UPDATE':'INSERT',changedBy:actor?.id??null,actor:actor?actor.firstName+' '+actor.lastName:'Demo actor',changedAt:new Date().toISOString(),changes});}
+      if(changes.length){const actor=users.find(u=>u.id===$('actorSelect').value);audit.unshift({auditId:Date.now()+'-'+Math.random().toString(36).slice(2,7),entity,id,operation:before?'UPDATE':'INSERT',changedBy:actor?.id??null,actor:actor?actor.firstName+' '+actor.lastName:'Demo actor',scope:after.branch?{branch:after.branch,sector:after.sector}:null,previousScope:before?.branch?{branch:before.branch,sector:before.sector}:null,changedAt:new Date().toISOString(),changes});}
     }
     function renderAudit(){
       const q=value('auditFilter').toLowerCase();
-      $('auditRows').innerHTML=audit.filter(a=>JSON.stringify(a).toLowerCase().includes(q)).map(a=>'<article class="case-card"><div style="width:100%"><h3>'+safe(a.entity+' '+a.id+' · '+a.operation)+'</h3><p>'+safe(a.actor+' · '+new Date(a.changedAt).toLocaleString('en-GB'))+'</p><div class="table-wrap"><table><thead><tr><th>Field</th><th>Previous value</th><th>New value</th></tr></thead><tbody>'+a.changes.map(c=>'<tr><td>'+safe(c.attributeName)+'</td><td>'+safe(c.oldValue===null?'NULL':String(c.oldValue))+'</td><td>'+safe(c.newValue===null?'NULL':String(c.newValue))+'</td></tr>').join('')+'</tbody></table></div></div></article>').join('')||'<p class="muted">No recorded changes. Edit a fictional case, member or user to see the delta.</p>';
+      $('auditRows').innerHTML=audit.filter(a=>canSeeAudit(currentUser(),a)&&JSON.stringify(a).toLowerCase().includes(q)).map(a=>'<article class="case-card"><div style="width:100%"><h3>'+safe(a.entity+' '+a.id+' · '+a.operation)+'</h3><p>'+safe(a.actor+' · '+new Date(a.changedAt).toLocaleString('en-GB'))+'</p><div class="table-wrap"><table><thead><tr><th>Field</th><th>Previous value</th><th>New value</th></tr></thead><tbody>'+a.changes.map(c=>'<tr><td>'+safe(c.attributeName)+'</td><td>'+safe(c.oldValue===null?'NULL':String(c.oldValue))+'</td><td>'+safe(c.newValue===null?'NULL':String(c.newValue))+'</td></tr>').join('')+'</tbody></table></div></div></article>').join('')||'<p class="muted">No recorded changes. Edit a fictional case, member or user to see the delta.</p>';
     }
     function renderReports(){
-      const match=(key,v)=>value(key)==='All'||value(key)===v;
+      const rb=$('reportBranch'),prior=rb.value;rb.innerHTML='<option>All</option>'+allowedBranches(currentUser()).map(b=>'<option>'+safe(b)+'</option>').join('');if([...rb.options].some(o=>o.value===prior))rb.value=prior;const match=(key,v)=>value(key)==='All'||value(key)===v;
       const q=value('reportEmployer').toLowerCase();
-      const rows=cases.filter(c=>match('reportSector',c.sector)&&match('reportCategory',c.category)&&match('reportStatus',c.status)&&match('reportBranch',c.branch)&&(!q||c.employer.toLowerCase().includes(q))&&match('reportRep',c.repId||'Unallocated'));
+      const rows=(permission('reports')?visibleCases():[]).filter(c=>match('reportSector',c.sector)&&match('reportCategory',c.category)&&match('reportStatus',c.status)&&match('reportBranch',c.branch)&&(!q||c.employer.toLowerCase().includes(q))&&match('reportRep',c.repId||'Unallocated'));
       $('reportTotal').textContent=rows.length;$('reportOpen').textContent=rows.filter(c=>c.status!=='Closed').length;$('reportClosed').textContent=rows.filter(c=>c.status==='Closed').length;$('reportUnallocated').textContent=rows.filter(c=>!c.repId&&c.status!=='Closed').length;
       const breakdown=(list,key,id)=>{$(id).innerHTML=list.map(n=>({n,count:rows.filter(c=>c[key]===n).length})).filter(x=>x.count).sort((a,b)=>b.count-a.count).map(x=>'<div class="case-card"><div style="flex:1"><h3>'+safe(x.n)+'</h3><div class="capacity" style="margin-top:10px"><span style="width:'+Math.round(x.count/rows.length*100)+'%"></span></div></div><strong>'+x.count+'</strong></div>').join('')||'<p class="muted">No cases match the current filters.</p>';};
       breakdown(sectors,'sector','sectorReport');breakdown(caseTypes,'category','categoryReport');
     }
     function zoneOptions(){const z=$('memberZone').value;$('memberZone').innerHTML=(branches[value('memberBranch')]||[]).map(x=>'<option>'+safe(x)+'</option>').join('');if([...$('memberZone').options].some(o=>o.value===z))set('memberZone',z);}
     function editMember(id){
-      if(!permission('register'))return;const m=person(id);$('memberForm').reset();set('memberEditId',m?.id);set('memberId',m?.id);$('memberId').readOnly=!!m;
+      if(!permission('register'))return;const m=person(id);if(id&&!canSeeMember(currentUser(),m))return;$('memberForm').reset();$('memberBranch').innerHTML=allowedBranches(currentUser()).map(b=>'<option>'+safe(b)+'</option>').join('');set('memberEditId',m?.id);set('memberId',m?.id);$('memberId').readOnly=!!m;
       $('memberModalTitle').textContent=m?'Edit member':'Add member';$('memberId').setCustomValidity('');
       if(m){set('memberFirst',m.firstName);set('memberLast',m.lastName);set('memberEmail',m.email);set('memberPhone',m.phone);set('memberEmployer',m.employer);set('memberWorkplace',m.workplace);set('memberJob',m.job);set('memberBranch',m.branch);set('memberSector',m.sector);}
       zoneOptions();if(m)set('memberZone',m.zone);openDialog('memberModal');
@@ -511,31 +547,31 @@
     $('memberId').addEventListener('input',()=> $('memberId').setCustomValidity(''));
     $('memberForm').addEventListener('submit',e=>{
       e.preventDefault();if(!permission('register')||!e.currentTarget.reportValidity())return;
-      const id=value('memberId'),edit=value('memberEditId'),old=person(edit);
+      const id=value('memberId'),edit=value('memberEditId'),old=person(edit);if((edit&&(!old||!canSeeMember(currentUser(),old)||id!==edit))||!scopeAllows(currentUser(),value('memberBranch'),value('memberSector'))||!(branches[value('memberBranch')]||[]).includes(value('memberZone'))){toast('Member is outside your authorised branch');return;}
       if(members.some(m=>m.id===id&&m.id!==edit)){$('memberId').setCustomValidity('Membership number already exists');$('memberId').reportValidity();return;}
       const record={id,firstName:value('memberFirst'),lastName:value('memberLast'),name:value('memberFirst')+' '+value('memberLast'),email:value('memberEmail'),phone:value('memberPhone'),employer:value('memberEmployer'),workplace:value('memberWorkplace'),job:value('memberJob'),branch:value('memberBranch'),zone:value('memberZone'),sector:value('memberSector'),status:old?.status||'Active'};
       logChange('MEMBER',id,old,record);if(old)members=members.map(m=>m.id===id?record:m);else members.push(record);
       save();renderAll();$('memberModal').close();openMember(id);toast(old?'Member updated':'Member added');
     });
     function openMember(id){
-      const m=person(id);if(!m)return;const d=$('memberProfile');$('profileTitle').textContent=m.name+' · '+m.id;
-      $('profileBody').innerHTML='<p><strong>'+safe(m.employer)+'</strong> · '+safe(m.workplace)+' · '+safe(m.job)+'</p><p>'+safe(m.sector)+' · '+safe(m.branch)+' · '+safe(m.zone)+'</p><p>'+safe(m.email)+' · '+safe(m.phone)+'</p><h3>Existing workplace cases</h3>'+cases.filter(c=>c.memberId===id).map(c=>'<div class="case-card"><div><strong>'+safe(c.id+' · '+c.category)+'</strong><p>'+safe(c.status+' · '+c.stage)+'</p></div><button class="table-action" data-profile-case="'+c.id+'">Review →</button></div>').join('')+'<div class="actions" style="margin-top:18px"><button class="btn" id="profileEdit">Edit member</button><button class="btn primary" id="profileCreate">＋ Create workplace case</button></div>';
+      const m=person(id);if(!canSeeMember(currentUser(),m))return;const d=$('memberProfile');$('profileTitle').textContent=m.name+' · '+m.id;
+      $('profileBody').innerHTML='<p><strong>'+safe(m.employer)+'</strong> · '+safe(m.workplace)+' · '+safe(m.job)+'</p><p>'+safe(m.sector)+' · '+safe(m.branch)+' · '+safe(m.zone)+'</p><p>'+safe(m.email)+' · '+safe(m.phone)+'</p><h3>Existing workplace cases</h3>'+visibleCases().filter(c=>c.memberId===id).map(c=>'<div class="case-card"><div><strong>'+safe(c.id+' · '+c.category)+'</strong><p>'+safe(c.status+' · '+c.stage)+'</p></div><button class="table-action" data-profile-case="'+c.id+'">Review →</button></div>').join('')+'<div class="actions" style="margin-top:18px"><button class="btn" id="profileEdit">Edit member</button><button class="btn primary" id="profileCreate">＋ Create workplace case</button></div>';
       $('profileEdit').disabled=!permission('register');$('profileCreate').disabled=!permission('create');$('profileEdit').onclick=()=>{d.close();editMember(id);};$('profileCreate').onclick=()=>{d.close();editCase(null,id);};
       $('profileBody').querySelectorAll('[data-profile-case]').forEach(b=>b.onclick=()=>{d.close();editCase(b.dataset.profileCase,id);});openDialog('memberProfile');
     }
-    function repOptions(memberId,selected){
-      const m=person(memberId);const opts=reps.filter(r=>r.active&&(r.zones||[]).includes(m?.branch+'|'+m?.zone)||r.id===selected);
+    function repOptions(memberId,selected,existing){
+      const m=existing||person(memberId);const opts=permission('allocate')?reps.filter(r=>(r.active&&(r.zones||[]).includes(m?.branch+'|'+m?.zone))||r.id===selected):reps.filter(r=>r.id===selected);
       $('caseRep').innerHTML='<option value="">Leave unallocated</option>'+opts.map(r=>'<option value="'+safe(r.id)+'">'+safe(r.name+' · '+r.specialty)+'</option>').join('');set('caseRep',selected||'');
     }
     function editCase(id,memberId){
-      const c=cases.find(x=>x.id===id);if(!c&&!permission('create'))return;if(c&&!permission('update'))return;
-      const m=person(c?.memberId||memberId);if(!m)return;$('caseForm').reset();set('caseEditId',c?.id);set('caseMember',m.id);$('caseMember').disabled=true;
+      const c=cases.find(x=>x.id===id);if(id&&(!c||!canSeeCase(currentUser(),c)||!permission('update')))return;if(!id&&(!permission('create')||!canSeeMember(currentUser(),person(memberId))))return;
+      const m=person(c?.memberId||memberId);if(!m)return;$('caseForm').reset();set('caseEditId',c?.id);if(![...$('caseMember').options].some(o=>o.value===m.id))$('caseMember').add(new Option(m.name+' · '+m.id,m.id));set('caseMember',m.id);$('caseMember').disabled=true;
       $('caseModalTitle').textContent=c?'Review '+c.id:'Create workplace case';set('caseCategory',c?.category||caseTypes[0]);set('casePriority',c?.priority||'Standard');set('caseStatus',c?.status||'New');set('caseStage',c?.stage||'Initial assessment');set('caseSummary',c?.summary);set('caseHearing',c?.hearing);set('caseDeadline',c?.deadline);set('caseDesired',c?.desired);set('caseOutcome',c?.outcome);set('caseEscalation',c?.escalation||'None');
-      repOptions(m.id,c?.repId);$('caseRep').disabled=!permission('allocate');$('caseSectorNote').textContent='Sector at case opening: '+(c?.sector||m.sector)+' · '+(c?.branch||m.branch);openDialog('caseModal');
+      repOptions(m.id,c?.repId,c);$('caseRep').disabled=!permission('allocate');$('caseSectorNote').textContent='Sector at case opening: '+(c?.sector||m.sector)+' · '+(c?.branch||m.branch);openDialog('caseModal');
     }
     $('caseForm').addEventListener('submit',e=>{
-      e.preventDefault();if(!e.currentTarget.reportValidity())return;const id=value('caseEditId'),old=cases.find(c=>c.id===id);if(old?!permission('update'):!permission('create'))return;
-      const m=person(value('caseMember'));if(!m)return;
+      e.preventDefault();if(!e.currentTarget.reportValidity())return;const id=value('caseEditId'),old=cases.find(c=>c.id===id);if(id?(!old||!permission('update')||!canSeeCase(currentUser(),old)):!permission('create'))return;
+      const m=person(value('caseMember'));if(!m||(old?old.memberId!==m.id:!canSeeMember(currentUser(),m)))return;const proposed=value('caseRep'),location=old||m;if(permission('allocate')&&proposed&&proposed!==old?.repId){const rr=representative(proposed);if(!rr?.active||!(rr.zones||[]).includes(location.branch+'|'+location.zone)){toast('Representative is not eligible for this case location');return;}}
       const record={id:id||nextId('C',cases,1047),memberId:m.id,sector:old?.sector||m.sector,branch:old?.branch||m.branch,zone:old?.zone||m.zone,employer:old?.employer||m.employer,category:value('caseCategory'),summary:value('caseSummary'),status:value('caseStatus'),stage:value('caseStage'),priority:value('casePriority'),repId:permission('allocate')?value('caseRep'):(old?.repId||''),hearing:value('caseHearing'),deadline:value('caseDeadline'),desired:value('caseDesired'),outcome:value('caseOutcome'),escalation:value('caseEscalation'),created:old?.created||new Date().toISOString().slice(0,10)};
       logChange('CASE_RECORD',record.id,old,record);if(old)cases=cases.map(c=>c.id===id?record:c);else cases.unshift(record);save();renderAll();$('caseModal').close();showView('cases');toast(record.id+' saved');
     });
@@ -551,18 +587,18 @@
     document.getElementById('globalSearch').addEventListener('input', event => { document.getElementById('memberFilter').value = event.target.value; showView('members'); renderMembers(); });
     document.getElementById('exportMembers').addEventListener('click', () => toast('Export is intentionally disabled in this public-data prototype'));
     document.getElementById('resetDemo').addEventListener('click', () => {
-      if (!confirm('Reset all browser-only members, cases and users to the fictional starting data?')) return;
-      members = structuredClone(seedMembers); cases = structuredClone(seedCases); users = structuredClone(seedUsers); reps = structuredClone(seedReps); audit=[]; save(); renderAll(); toast('Fictional demo data reset');
+      if(!permission('manage'))return;if (!confirm('Reset all browser-only members, cases and users to the fictional starting data?')) return;
+      members = structuredClone(seedMembers); cases = structuredClone(seedCases); users = structuredClone(seedUsers).map(normaliseUser); reps = structuredClone(seedReps); audit=[]; save(); renderAll(); toast('Fictional demo data reset');
     });
 
 
     function editRep(id){
-      if(!permission('allocate'))return;const r=representative(id);$('repForm').reset();set('repEditId',r?.id);set('repName',r?.name);set('repEmail',r?.email);set('repPhone',r?.phone);set('repType',r?.type||'Representative');set('repSpecialty',r?.specialty||caseTypes[0]);set('repActive',r?.active===false?'Inactive':'Active');$('repModalTitle').textContent=r?'Edit representative':'Add representative';
+      if(!permission('manageReps'))return;const r=representative(id);$('repForm').reset();set('repEditId',r?.id);set('repName',r?.name);set('repEmail',r?.email);set('repPhone',r?.phone);set('repType',r?.type||'Representative');set('repSpecialty',r?.specialty||caseTypes[0]);set('repActive',r?.active===false?'Inactive':'Active');$('repModalTitle').textContent=r?'Edit representative':'Add representative';
       $('repZones').innerHTML=Object.entries(branches).flatMap(([b,zs])=>zs.map(z=>{const key=b+'|'+z;return '<label style="display:block;margin:6px 0"><input style="width:auto" type="checkbox" name="repZone" value="'+safe(key)+'" '+((r?.zones||[]).includes(key)?'checked':'')+'> '+safe(b+' · '+z)+'</label>'})).join('');openDialog('repModal');
     }
     $('addRepButton').addEventListener('click',()=>editRep());
     $('repGrid').addEventListener('click',e=>{const b=e.target.closest('[data-edit-rep]');if(b)editRep(b.dataset.editRep);});
-    $('repForm').addEventListener('submit',e=>{e.preventDefault();if(!permission('allocate')||!e.currentTarget.reportValidity())return;const id=value('repEditId'),old=representative(id);const zones=[...document.querySelectorAll('[name="repZone"]:checked')].map(x=>x.value);if(!zones.length){toast('Select at least one geographic zone');return;}const record={id:id||nextId('R',reps,100),name:value('repName'),email:value('repEmail'),phone:value('repPhone'),type:value('repType'),specialty:value('repSpecialty'),active:value('repActive')==='Active',zones,capacity:old?.capacity||10};logChange('REPRESENTATIVE',record.id,old,record);if(old)reps=reps.map(r=>r.id===id?record:r);else reps.push(record);save();renderAll();$('repModal').close();toast('Representative saved');});
+    $('repForm').addEventListener('submit',e=>{e.preventDefault();if(!permission('manageReps')||!e.currentTarget.reportValidity())return;const id=value('repEditId'),old=representative(id);const zones=[...document.querySelectorAll('[name="repZone"]:checked')].map(x=>x.value);if(!zones.length){toast('Select at least one geographic zone');return;}const record={id:id||nextId('R',reps,100),name:value('repName'),email:value('repEmail'),phone:value('repPhone'),type:value('repType'),specialty:value('repSpecialty'),active:value('repActive')==='Active',zones,capacity:old?.capacity||10};logChange('REPRESENTATIVE',record.id,old,record);if(old)reps=reps.map(r=>r.id===id?record:r);else reps.push(record);save();renderAll();$('repModal').close();toast('Representative saved');});
 
     renderMatrix(); renderAll(); applyPermissions();
   </script>
