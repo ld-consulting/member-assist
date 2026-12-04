@@ -1,0 +1,46 @@
+{
+  "routes": [
+    {
+      "route": "/login",
+      "allowedRoles": [
+        "anonymous"
+      ],
+      "redirect": "/.auth/login/aad"
+    },
+    {
+      "route": "/logout",
+      "allowedRoles": [
+        "anonymous"
+      ],
+      "redirect": "/.auth/logout"
+    },
+    {
+      "route": "/.auth/login/github",
+      "statusCode": 404
+    },
+    {
+      "route": "/forbidden.html",
+      "allowedRoles": [
+        "authenticated"
+      ]
+    },
+    {
+      "route": "/*",
+      "allowedRoles": [
+        "approved_user"
+      ],
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    }
+  ],
+  "responseOverrides": {
+    "401": {
+      "redirect": "/login",
+      "statusCode": 302
+    },
+    "403": {
+      "rewrite": "/forbidden.html"
+    }
+  }
+}
