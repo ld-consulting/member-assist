@@ -7,15 +7,15 @@
   <title>Member Assist — CRM prototype</title>
   <style>
     :root {
-      --ink: #17211d;
-      --muted: #5f6d66;
-      --line: #dce4df;
+      --ink: #29262a;
+      --muted: #67616a;
+      --line: #e5dde0;
       --surface: #ffffff;
-      --canvas: #f5f7f5;
-      --brand: #0d5c45;
-      --brand-2: #16795c;
-      --brand-soft: #e7f3ee;
-      --accent: #d0f065;
+      --canvas: #f8f6f5;
+      --brand: #982b42;
+      --brand-2: #ad3850;
+      --brand-soft: #f7e8ec;
+      --accent: #e9b7c1;
       --warning: #9a5a00;
       --warning-bg: #fff5dd;
       --danger: #aa2e2e;
@@ -38,32 +38,32 @@
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
-    :focus-visible { outline: 3px solid rgba(22, 121, 92, .3); outline-offset: 2px; }
+    :focus-visible { outline: 3px solid rgba(152, 43, 66, .32); outline-offset: 2px; }
 
     .app { min-height: 100vh; display: grid; grid-template-columns: 250px minmax(0, 1fr); }
     .sidebar {
       position: sticky; top: 0; height: 100vh; padding: 24px 18px;
-      background: #12352b; color: #f5fff9; display: flex; flex-direction: column;
+      background: #302a2e; color: #fff7f8; display: flex; flex-direction: column;
     }
     .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 28px; }
     .brand-mark {
       width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-      background: var(--accent); color: #12352b; font-size: 20px; font-weight: 900;
+      background: var(--accent); color: #302a2e; font-size: 20px; font-weight: 900;
     }
     .brand strong { display: block; font-size: 17px; letter-spacing: -.02em; }
-    .brand small { color: #bcd3ca; }
-    .nav-label { color: #86a99b; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; margin: 18px 12px 7px; }
+    .brand small { color: #dbc7cc; }
+    .nav-label { color: #c5aab2; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; margin: 18px 12px 7px; }
     .nav { display: grid; gap: 5px; }
     .nav button {
-      border: 0; background: transparent; color: #dcebe5; border-radius: 10px;
+      border: 0; background: transparent; color: #f0e6e9; border-radius: 10px;
       text-align: left; padding: 11px 12px; display: flex; align-items: center; gap: 11px;
     }
     .nav button:hover { background: rgba(255,255,255,.07); }
-    .nav button.active { background: #f5fff9; color: #12352b; font-weight: 750; }
+    .nav button.active { background: #fff7f8; color: #302a2e; font-weight: 750; }
     .nav .icon { width: 20px; text-align: center; }
     .sidebar-note {
       margin-top: auto; padding: 13px; border: 1px solid rgba(255,255,255,.13);
-      border-radius: 12px; color: #c6ddd3; font-size: 12px; background: rgba(255,255,255,.04);
+      border-radius: 12px; color: #e5d6da; font-size: 12px; background: rgba(255,255,255,.04);
     }
     .sidebar-note strong { color: white; }
 
@@ -75,7 +75,7 @@
     }
     .global-search { position: relative; width: min(460px, 48vw); }
     .global-search input {
-      width: 100%; border: 1px solid var(--line); background: #f8faf8; border-radius: 10px;
+      width: 100%; border: 1px solid var(--line); background: #faf7f8; border-radius: 10px;
       padding: 10px 13px 10px 38px; color: var(--ink);
     }
     .global-search span { position: absolute; left: 13px; top: 9px; color: var(--muted); }
@@ -106,7 +106,7 @@
       border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; background: white;
       color: var(--ink); font-weight: 750; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     }
-    .btn:hover { border-color: #aebbb4; }
+    .btn:hover { border-color: #bfb3b8; }
     .btn.primary { background: var(--brand); border-color: var(--brand); color: white; }
     .btn.primary:hover { background: var(--brand-2); }
     .btn.danger { color: var(--danger); border-color: #efc8c8; }
@@ -124,20 +124,20 @@
     .panel-body { padding: 19px; }
     .filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .filters input, .filters select {
-      border: 1px solid var(--line); background: #fbfcfb; border-radius: 9px; padding: 8px 10px; color: var(--ink);
+      border: 1px solid var(--line); background: #fdfbfb; border-radius: 9px; padding: 8px 10px; color: var(--ink);
     }
     .filters input { min-width: 210px; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
-    th { padding: 11px 16px; text-align: left; color: var(--muted); background: #f8faf8; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; }
+    th { padding: 11px 16px; text-align: left; color: var(--muted); background: #faf7f8; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; }
     td { padding: 14px 16px; border-top: 1px solid var(--line); vertical-align: middle; }
     tbody tr { transition: background .12s; }
-    tbody tr:hover { background: #f9fbfa; }
+    tbody tr:hover { background: #fcf9fa; }
     .name-cell { display: flex; align-items: center; gap: 10px; min-width: 190px; }
     .initials { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); border-radius: 10px; font-size: 12px; font-weight: 850; }
     .name-cell strong { display: block; }
     .name-cell small, .muted { color: var(--muted); }
-    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 99px; font-size: 12px; font-weight: 750; white-space: nowrap; background: #eef2ef; color: #435149; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 99px; font-size: 12px; font-weight: 750; white-space: nowrap; background: #f1edef; color: #514951; }
     .pill.green { background: #e2f4ec; color: #0d694e; }
     .pill.amber { background: #fff1cf; color: #7c4c00; }
     .pill.red { background: var(--danger-bg); color: var(--danger); }
@@ -154,7 +154,7 @@
     .rep-card { padding: 18px; }
     .rep-card .initials { width: 44px; height: 44px; border-radius: 14px; margin-bottom: 12px; }
     .rep-card p { color: var(--muted); margin: 6px 0 13px; }
-    .capacity { height: 7px; border-radius: 99px; overflow: hidden; background: #e7ece9; }
+    .capacity { height: 7px; border-radius: 99px; overflow: hidden; background: #eee7ea; }
     .capacity span { display: block; height: 100%; background: var(--brand-2); border-radius: inherit; }
     .capacity-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-bottom: 5px; }
 
@@ -163,26 +163,26 @@
     .matrix { display: grid; grid-template-columns: 1.5fr repeat(4, minmax(90px, 1fr)); min-width: 640px; }
     .matrix > div { padding: 10px 12px; border-top: 1px solid var(--line); text-align: center; }
     .matrix > div:nth-child(5n+1) { text-align: left; }
-    .matrix .matrix-head { background: #f8faf8; border-top: 0; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+    .matrix .matrix-head { background: #faf7f8; border-top: 0; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
     .check { color: var(--brand); font-weight: 900; }
 
     dialog { border: 0; padding: 0; width: min(620px, calc(100vw - 28px)); max-height: calc(100vh - 40px); border-radius: 18px; box-shadow: var(--shadow); color: var(--ink); }
-    dialog::backdrop { background: rgba(13, 28, 22, .56); backdrop-filter: blur(2px); }
+    dialog::backdrop { background: rgba(42, 32, 38, .56); backdrop-filter: blur(2px); }
     .modal-head { padding: 20px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 15px; align-items: flex-start; }
     .modal-head p { margin: 4px 0 0; color: var(--muted); }
-    .close-btn { border: 0; background: #f0f3f1; border-radius: 50%; width: 34px; height: 34px; font-size: 20px; }
+    .close-btn { border: 0; background: #f3eef0; border-radius: 50%; width: 34px; height: 34px; font-size: 20px; }
     .modal-body { padding: 20px 22px; overflow-y: auto; max-height: calc(100vh - 190px); }
     .modal-foot { padding: 15px 22px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 9px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
     .field { display: grid; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
     .field label { font-weight: 750; font-size: 13px; }
-    .field input, .field select, .field textarea { width: 100%; border: 1px solid #cbd5cf; border-radius: 9px; padding: 10px 11px; background: white; color: var(--ink); }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid #d8cdd1; border-radius: 9px; padding: 10px 11px; background: white; color: var(--ink); }
     .field textarea { resize: vertical; min-height: 90px; }
     .field small { color: var(--muted); }
     .field-error { color: var(--danger); font-size: 12px; min-height: 17px; }
-    .form-note { grid-column: 1 / -1; padding: 11px 12px; border-radius: 9px; background: var(--brand-soft); color: #245b49; font-size: 13px; }
-    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 40; background: #16372d; color: white; padding: 12px 16px; border-radius: 10px; box-shadow: var(--shadow); transform: translateY(20px); opacity: 0; pointer-events: none; transition: .2s; }
+    .form-note { grid-column: 1 / -1; padding: 11px 12px; border-radius: 9px; background: var(--brand-soft); color: #7d3042; font-size: 13px; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 40; background: #392d33; color: white; padding: 12px 16px; border-radius: 10px; box-shadow: var(--shadow); transform: translateY(20px); opacity: 0; pointer-events: none; transition: .2s; }
     .toast.show { transform: translateY(0); opacity: 1; }
 
     @media (max-width: 980px) {
@@ -236,7 +236,7 @@
         <button data-view="representatives"><span class="icon">◎</span><span>Representatives</span></button>
         <button data-view="reports"><span class="icon">▥</span><span>Reports</span></button>
         <div class="nav-admin-divider"><div class="nav-label">Administration</div></div>
-        <button data-view="users" id="userAdminNav"><span class="icon">⚙</span><span>Users</span></button>
+        <button data-view="audit" id="auditNav"><span class="icon">↺</span><span>Audit history</span></button><button data-view="users" id="userAdminNav"><span class="icon">⚙</span><span>Users</span></button>
       </nav>
       <div class="sidebar-note"><strong>Prototype</strong><br>Data is fictional and stored only in this browser.</div>
     </aside>
@@ -254,14 +254,14 @@
               <option>Administrator</option><option>Caseworker</option><option>Representative</option><option>Manager</option>
             </select>
           </div>
-          <div class="avatar" aria-label="Current demo user">AM</div>
+          <div class="role-preview"><label for="actorSelect">Demo actor</label><select id="actorSelect"></select></div>
         </div>
       </header>
 
       <main>
         <div class="demo-banner" role="note">
           <span aria-hidden="true">⚠</span>
-          <div><strong>Demonstration only.</strong> Role previews change visible controls in this browser; they do not authenticate users or secure data. A real service needs server-side identity, authorisation and audit logging.</div>
+          <div><strong>Demonstration only.</strong> Role previews change visible controls in this browser; they do not authenticate users or secure data. A real service needs server-side identity, authorisation and audit logging. Do not enter real member information. This version starts with new fictional case data.</div>
         </div>
 
         <section class="view active" id="membersView" aria-labelledby="membersTitle">
@@ -273,32 +273,28 @@
             <div class="metric"><span class="label">Active members</span><strong id="memberCount">0</strong><small>Fictional records</small></div>
             <div class="metric"><span class="label">Open cases</span><strong id="openCaseCount">0</strong><small>Across all teams</small></div>
             <div class="metric"><span class="label">Awaiting allocation</span><strong id="unallocatedCount">0</strong><small>Needs attention</small></div>
-            <div class="metric"><span class="label">Due this week</span><strong>5</strong><small>Follow-up actions</small></div>
+            <div class="metric"><span class="label">Due this week</span><strong id="dueCount">0</strong><small>Case deadlines</small></div>
           </div>
           <div class="panel">
-            <div class="panel-head"><div><h2>Member directory</h2><span class="muted" id="memberResultCount"></span></div><div class="filters"><input id="memberFilter" type="search" placeholder="Search members…"><select id="memberStatusFilter"><option value="all">All statuses</option><option>Active</option><option>Support paused</option></select></div></div>
-            <div class="table-wrap"><table><thead><tr><th>Member</th><th>Member ID</th><th>Contact</th><th>Open cases</th><th>Status</th><th></th></tr></thead><tbody id="memberRows"></tbody></table></div>
+            <div class="panel-head"><div><h2>Member directory</h2><span class="muted" id="memberResultCount"></span></div><div class="filters"><input id="memberFilter" type="search" placeholder="Search members, ID or employer…"><select id="memberStatusFilter"><option value="all">All statuses</option><option>Active</option><option>Support paused</option></select></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Member</th><th>Member ID</th><th>Contact</th><th>Cases</th><th>Status</th><th></th></tr></thead><tbody id="memberRows"></tbody></table></div>
           </div>
         </section>
 
         <section class="view" id="casesView" aria-labelledby="casesTitle">
-          <div class="page-head"><div><p class="eyebrow">Member support</p><h1 id="casesTitle">Cases</h1><p class="subhead">Track each request from first contact through allocation and resolution.</p></div><button class="btn primary permission-create" data-open="caseModal">＋ New case</button></div>
+          <div class="page-head"><div><p class="eyebrow">Member support</p><h1 id="casesTitle">Cases</h1><p class="subhead">Track workplace issues from referral through representation, appeal and resolution.</p></div><button class="btn primary permission-create" id="findMemberForCase">＋ Find member to create case</button></div>
           <div class="split">
-            <div class="panel"><div class="panel-head"><h2>Active cases</h2><div class="filters"><select id="caseFilter"><option value="all">All stages</option><option>New</option><option>In progress</option><option>Waiting</option></select></div></div><div class="panel-body case-list" id="caseList"></div></div>
+            <div class="panel"><div class="panel-head"><h2>Case register</h2><div class="filters"><select id="caseFilter"><option value="all">All statuses</option><option>New</option><option>In progress</option><option>Awaiting response</option><option>Escalated</option><option>Closed</option></select><select id="caseSectorFilter"><option value="all">All sectors</option><option>Aerospace &amp; Shipbuilding</option><option>Automotive Industries</option><option>Chemicals, Pharmaceuticals, Process and Textiles</option><option>Civil Air Transport</option><option>Community, Youth Workers and Not for Profit</option><option>Docks, Rail, Ferries &amp; Waterways</option><option>Education</option><option>Energy and Utilities</option><option>Engineering, Manufacturing and Steel</option><option>Finance and Legal</option><option>Food, Drink and Agriculture</option><option>Government, Defence, Prisons &amp; Contractors</option><option>Graphical, Paper, Media &amp; Information Technology</option><option>Health</option><option>Local Authorities</option><option>Passenger Transport</option><option>Road Transport Commercial, Logistics and Retail Distribution</option><option>Service Industries</option><option>Unite Construction, Allied Trades and Technicians</option></select></div></div><div class="panel-body case-list" id="caseList"></div></div>
             <aside class="panel"><div class="panel-head"><h2>Work queue</h2></div><div class="panel-body"><div class="metrics" style="grid-template-columns:1fr 1fr"><div class="metric"><span class="label">High priority</span><strong id="highPriorityCount">0</strong></div><div class="metric"><span class="label">Unallocated</span><strong id="queueUnallocatedCount">0</strong></div></div><p class="muted">Case allocation is available to Administrators, Caseworkers and Managers in this demonstration.</p></div></aside>
           </div>
         </section>
 
         <section class="view" id="representativesView" aria-labelledby="repsTitle">
-          <div class="page-head"><div><p class="eyebrow">People and capacity</p><h1 id="repsTitle">Representatives</h1><p class="subhead">Review specialisms and current caseload before allocating support.</p></div></div>
+          <div class="page-head"><div><p class="eyebrow">People and capacity</p><h1 id="repsTitle">Representatives</h1><p class="subhead">Review geographic coverage and current workplace caseload.</p></div><button class="btn primary" id="addRepButton">＋ Add representative</button></div>
           <div class="rep-grid" id="repGrid"></div>
         </section>
 
-        <section class="view" id="reportsView" aria-labelledby="reportsTitle">
-          <div class="page-head"><div><p class="eyebrow">Service overview</p><h1 id="reportsTitle">Reports</h1><p class="subhead">A lightweight operational view using fictional demonstration data.</p></div></div>
-          <div class="metrics"><div class="metric"><span class="label">Cases resolved</span><strong>86%</strong><small>Within target</small></div><div class="metric"><span class="label">Median first response</span><strong>1.4d</strong><small>Down 0.3 days</small></div><div class="metric"><span class="label">Member satisfaction</span><strong>4.6</strong><small>Out of 5</small></div><div class="metric"><span class="label">Active representatives</span><strong id="repCount">0</strong><small>Across 3 regions</small></div></div>
-          <div class="panel"><div class="panel-head"><h2>Case mix</h2></div><div class="panel-body"><div class="case-list"><div class="case-card"><div><h3>Housing and tenancy</h3><p>Largest current support category</p><div class="capacity" style="margin-top:12px"><span style="width:68%"></span></div></div><strong>34%</strong></div><div class="case-card"><div><h3>Benefits and income</h3><p>Second-largest support category</p><div class="capacity" style="margin-top:12px"><span style="width:48%"></span></div></div><strong>24%</strong></div><div class="case-card"><div><h3>Health and wellbeing</h3><p>Includes referrals and access support</p><div class="capacity" style="margin-top:12px"><span style="width:32%"></span></div></div><strong>16%</strong></div></div></div></div>
-        </section>
+        <section class="view" id="reportsView" aria-labelledby="reportsTitle"><div class="page-head"><div><p class="eyebrow">Operational intelligence</p><h1 id="reportsTitle">Reports</h1><p class="subhead">Live casework breakdowns by Unite industrial sector and workplace issue. Fictional data only.</p></div></div><div class="panel"><div class="panel-head"><h2>Filter cases</h2></div><div class="panel-body"><div class="form-grid"><div class="field"><label for="reportSector">Industrial sector</label><select id="reportSector" ><option>All</option><option>Aerospace &amp; Shipbuilding</option><option>Automotive Industries</option><option>Chemicals, Pharmaceuticals, Process and Textiles</option><option>Civil Air Transport</option><option>Community, Youth Workers and Not for Profit</option><option>Docks, Rail, Ferries &amp; Waterways</option><option>Education</option><option>Energy and Utilities</option><option>Engineering, Manufacturing and Steel</option><option>Finance and Legal</option><option>Food, Drink and Agriculture</option><option>Government, Defence, Prisons &amp; Contractors</option><option>Graphical, Paper, Media &amp; Information Technology</option><option>Health</option><option>Local Authorities</option><option>Passenger Transport</option><option>Road Transport Commercial, Logistics and Retail Distribution</option><option>Service Industries</option><option>Unite Construction, Allied Trades and Technicians</option></select></div><div class="field"><label for="reportCategory">Workplace issue</label><select id="reportCategory" ><option>All</option><option>Disciplinary</option><option>Grievance</option><option>Capability</option><option>Absence management</option><option>Discrimination</option><option>Redundancy</option><option>Pay and contractual</option><option>Whistleblowing</option><option>Health and safety</option><option>Collective dispute</option><option>General employment advice</option></select></div><div class="field"><label for="reportStatus">Status</label><select id="reportStatus" ><option>All</option><option>New</option><option>In progress</option><option>Awaiting response</option><option>Escalated</option><option>Closed</option></select></div><div class="field"><label for="reportBranch">Branch</label><select id="reportBranch" ><option>All</option><option>Demo Branch A</option><option>Demo Branch B</option></select></div><div class="field"><label for="reportEmployer">Employer</label><input id="reportEmployer" placeholder="All employers"></div><div class="field"><label for="reportRep">Representative</label><select id="reportRep"></select></div></div></div></div><div class="metrics" style="margin-top:18px"><div class="metric"><span class="label">Matching cases</span><strong id="reportTotal">0</strong></div><div class="metric"><span class="label">Open</span><strong id="reportOpen">0</strong></div><div class="metric"><span class="label">Unallocated</span><strong id="reportUnallocated">0</strong></div><div class="metric"><span class="label">Closed</span><strong id="reportClosed">0</strong></div></div><div class="panel"><div class="panel-head"><h2>Cases by industrial sector</h2></div><div class="panel-body" id="sectorReport"></div></div><div class="panel" style="margin-top:18px"><div class="panel-head"><h2>Cases by workplace issue</h2></div><div class="panel-body" id="categoryReport"></div></div><div hidden id="repCount"></div></section>
 
         <section class="view" id="usersView" aria-labelledby="usersTitle">
           <div class="page-head"><div><p class="eyebrow">Administration</p><h1 id="usersTitle">Users</h1><p class="subhead">Create and maintain prototype access profiles without mixing system users with representatives.</p></div><div class="actions"><button class="btn" id="resetDemo">Reset fictional data</button><button class="btn primary permission-manage" id="addUserButton">＋ Add user</button></div></div>
@@ -309,7 +305,7 @@
           </div>
           <div class="panel" style="margin-top:18px"><div class="panel-head"><div><h2>Role preview matrix</h2><span class="muted">For conversation and testing only</span></div></div><div class="table-wrap"><div class="matrix" id="permissionMatrix"></div></div></div>
         </section>
-      </main>
+      <section class="view" id="auditView"><div class="page-head"><div><p class="eyebrow">Administration</p><h1>Audit history</h1><p class="subhead">Browser-only demonstration of field-level changes; not a tamper-proof audit trail.</p></div></div><div class="panel"><div class="panel-head"><h2>Change history</h2><div class="filters"><input id="auditFilter" placeholder="Search entity, ID or field"></div></div><div class="panel-body" id="auditRows"></div></div></section></main>
     </section>
   </div>
 
@@ -331,38 +327,23 @@
   </dialog>
 
   <dialog id="memberModal" aria-labelledby="memberModalTitle">
-    <form id="memberForm" novalidate><div class="modal-head"><div><h2 id="memberModalTitle">Add member</h2><p>Capture the minimum details, then continue from their record.</p></div><button type="button" class="close-btn" data-close aria-label="Close">×</button></div><div class="modal-body"><div class="form-grid"><div class="field"><label for="memberFirst">First name</label><input id="memberFirst" required></div><div class="field"><label for="memberLast">Last name</label><input id="memberLast" required></div><div class="field"><label for="memberEmail">Email</label><input id="memberEmail" type="email" required placeholder="name@example.test"></div><div class="field"><label for="memberPhone">Telephone</label><input id="memberPhone" required placeholder="020 7946 0100"></div><div class="field full"><label for="memberNeed">Primary support need</label><select id="memberNeed"><option>Housing and tenancy</option><option>Benefits and income</option><option>Health and wellbeing</option><option>Employment</option></select></div></div></div><div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Create member</button></div></form>
+    <form id="memberForm" novalidate><div class="modal-head"><div><h2 id="memberModalTitle">Add member</h2><p>Enter fictional membership and employment details.</p></div><button type="button" class="close-btn" data-close aria-label="Close">×</button></div><div class="modal-body"><div class="form-grid"><input type="hidden" id="memberEditId"><div class="field"><label for="memberId">Membership number</label><input id="memberId" type="text" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric"></div><div class="field"><label for="memberFirst">First name</label><input id="memberFirst" type="text" required maxlength="50"></div><div class="field"><label for="memberLast">Last name</label><input id="memberLast" type="text" required maxlength="50"></div><div class="field"><label for="memberEmail">Email</label><input id="memberEmail" type="email" maxlength="254"></div><div class="field"><label for="memberPhone">Telephone</label><input id="memberPhone" type="tel" maxlength="20"></div><div class="field"><label for="memberEmployer">Employer</label><input id="memberEmployer" type="text" required maxlength="150"></div><div class="field"><label for="memberWorkplace">Workplace</label><input id="memberWorkplace" type="text" maxlength="150"></div><div class="field"><label for="memberJob">Job title</label><input id="memberJob" type="text" maxlength="100"></div><div class="field"><label for="memberBranch">Branch</label><select id="memberBranch" required><option>Demo Branch A</option><option>Demo Branch B</option></select></div><div class="field"><label for="memberZone">Geographic zone</label><select id="memberZone" required></select></div><div class="field"><label for="memberSector">Industrial sector</label><select id="memberSector" required><option>Aerospace &amp; Shipbuilding</option><option>Automotive Industries</option><option>Chemicals, Pharmaceuticals, Process and Textiles</option><option>Civil Air Transport</option><option>Community, Youth Workers and Not for Profit</option><option>Docks, Rail, Ferries &amp; Waterways</option><option>Education</option><option>Energy and Utilities</option><option>Engineering, Manufacturing and Steel</option><option>Finance and Legal</option><option>Food, Drink and Agriculture</option><option>Government, Defence, Prisons &amp; Contractors</option><option>Graphical, Paper, Media &amp; Information Technology</option><option>Health</option><option>Local Authorities</option><option>Passenger Transport</option><option>Road Transport Commercial, Logistics and Retail Distribution</option><option>Service Industries</option><option>Unite Construction, Allied Trades and Technicians</option></select></div></div></div><div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Save member</button></div></form>
   </dialog>
 
   <dialog id="caseModal" aria-labelledby="caseModalTitle">
-    <form id="caseForm" novalidate><div class="modal-head"><div><h2 id="caseModalTitle">Create case</h2><p>Open a request from an existing member record.</p></div><button type="button" class="close-btn" data-close aria-label="Close">×</button></div><div class="modal-body"><div class="form-grid"><div class="field full"><label for="caseMember">Member</label><select id="caseMember" required></select></div><div class="field"><label for="caseCategory">Category</label><select id="caseCategory"><option>Housing and tenancy</option><option>Benefits and income</option><option>Health and wellbeing</option><option>Employment</option></select></div><div class="field"><label for="casePriority">Priority</label><select id="casePriority"><option>Standard</option><option>High</option></select></div><div class="field full"><label for="caseSummary">Summary</label><textarea id="caseSummary" required maxlength="300" placeholder="Describe the member's request…"></textarea></div><div class="field full"><label for="caseRep">Allocate representative <span class="muted">(optional)</span></label><select id="caseRep"><option value="">Leave unallocated</option></select></div></div></div><div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Create case</button></div></form>
+    <form id="caseForm" novalidate><div class="modal-head"><div><h2 id="caseModalTitle">Create case</h2><p>Record workplace representation and procedural milestones.</p></div><button type="button" class="close-btn" data-close aria-label="Close">×</button></div><div class="modal-body"><div class="form-grid"><input type="hidden" id="caseEditId"><div class="field full"><label for="caseMember">Member</label><select id="caseMember" required></select></div><div class="field"><label for="caseCategory">Workplace issue</label><select id="caseCategory" required><option>Disciplinary</option><option>Grievance</option><option>Capability</option><option>Absence management</option><option>Discrimination</option><option>Redundancy</option><option>Pay and contractual</option><option>Whistleblowing</option><option>Health and safety</option><option>Collective dispute</option><option>General employment advice</option></select></div><div class="field"><label for="casePriority">Priority</label><select id="casePriority" ><option>Standard</option><option>High</option><option>Urgent</option></select></div><div class="field"><label for="caseStatus">Case status</label><select id="caseStatus" ><option>New</option><option>In progress</option><option>Awaiting response</option><option>Escalated</option><option>Closed</option></select></div><div class="field"><label for="caseStage">Procedural stage</label><select id="caseStage" ><option>Initial assessment</option><option>Investigation</option><option>Informal resolution</option><option>Formal hearing</option><option>Appeal</option><option>Legal referral</option><option>Resolved</option></select></div><div class="field"><label for="caseHearing">Hearing date</label><input id="caseHearing" type="date" ></div><div class="field"><label for="caseDeadline">Next deadline</label><input id="caseDeadline" type="date" ></div><div class="field full"><label for="caseSummary">Summary</label><textarea id="caseSummary" required maxlength="500"></textarea></div><div class="field full"><label for="caseDesired">Desired outcome</label><textarea id="caseDesired" maxlength="1000"></textarea></div><div class="field full"><label for="caseOutcome">Actual outcome</label><textarea id="caseOutcome" maxlength="1000"></textarea></div><div class="field"><label for="caseEscalation">Escalation</label><select id="caseEscalation" ><option>None</option><option>Regional officer</option><option>Legal services</option></select></div><div class="field"><label for="caseRep">Representative / companion</label><select id="caseRep"><option value="">Leave unallocated</option></select></div><div class="form-note" id="caseSectorNote"></div></div></div><div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Save case</button></div></form>
   </dialog>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="repModal"><form id="repForm" novalidate><div class="modal-head"><div><h2 id="repModalTitle">Add representative</h2><p>Select one or more geographic zones.</p></div><button type="button" class="close-btn" data-close aria-label="Close">×</button></div><div class="modal-body"><div class="form-grid"><input type="hidden" id="repEditId"><div class="field"><label for="repName">Full name</label><input id="repName" type="text" required maxlength="100"></div><div class="field"><label for="repEmail">Email</label><input id="repEmail" type="email" maxlength="254"></div><div class="field"><label for="repPhone">Telephone</label><input id="repPhone" type="tel" maxlength="20"></div><div class="field"><label for="repType">Representative type</label><select id="repType" ><option>Representative</option><option>Support companion</option><option>Regional officer</option></select></div><div class="field"><label for="repSpecialty">Specialism</label><select id="repSpecialty" ><option>Disciplinary</option><option>Grievance</option><option>Capability</option><option>Absence management</option><option>Discrimination</option><option>Redundancy</option><option>Pay and contractual</option><option>Whistleblowing</option><option>Health and safety</option><option>Collective dispute</option><option>General employment advice</option></select></div><div class="field"><label for="repActive">Status</label><select id="repActive" ><option>Active</option><option>Inactive</option></select></div><div class="field full"><label>Branch and zone assignments</label><div id="repZones"></div></div></div></div><div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Save representative</button></div></form></dialog><dialog id="memberProfile"><div class="modal-head"><h2 id="profileTitle">Member profile</h2><button class="close-btn" data-close aria-label="Close">×</button></div><div class="modal-body" id="profileBody"></div></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const reps = [
-      { id: 'R-101', name: 'Maya Chen', region: 'North', specialty: 'Housing and tenancy', active: 6, capacity: 10 },
-      { id: 'R-102', name: 'Idris Morgan', region: 'Central', specialty: 'Benefits and income', active: 8, capacity: 10 },
-      { id: 'R-103', name: 'Sofia Patel', region: 'South', specialty: 'Health and wellbeing', active: 4, capacity: 9 },
-      { id: 'R-104', name: 'Theo Bennett', region: 'Central', specialty: 'Employment', active: 5, capacity: 8 }
-    ];
-    const seedMembers = [
-      { id: 'MA-2041', name: 'Nora Ellis', email: 'nora.ellis@example.test', phone: '020 7946 0111', need: 'Housing and tenancy', status: 'Active' },
-      { id: 'MA-2042', name: 'Samir Okafor', email: 'samir.okafor@example.test', phone: '020 7946 0122', need: 'Benefits and income', status: 'Active' },
-      { id: 'MA-2043', name: 'Elena Brooks', email: 'elena.brooks@example.test', phone: '020 7946 0133', need: 'Health and wellbeing', status: 'Support paused' },
-      { id: 'MA-2044', name: 'Jonah Price', email: 'jonah.price@example.test', phone: '020 7946 0144', need: 'Employment', status: 'Active' },
-      { id: 'MA-2045', name: 'Amina Clarke', email: 'amina.clarke@example.test', phone: '020 7946 0155', need: 'Housing and tenancy', status: 'Active' },
-      { id: 'MA-2046', name: 'Leo Walsh', email: 'leo.walsh@example.test', phone: '020 7946 0166', need: 'Benefits and income', status: 'Active' }
-    ];
-    const seedCases = [
-      { id: 'C-1048', memberId: 'MA-2041', category: 'Housing and tenancy', summary: 'Review tenancy notice and agree next steps.', stage: 'In progress', priority: 'High', repId: 'R-101' },
-      { id: 'C-1049', memberId: 'MA-2042', category: 'Benefits and income', summary: 'Support with benefit appeal documentation.', stage: 'New', priority: 'High', repId: '' },
-      { id: 'C-1050', memberId: 'MA-2043', category: 'Health and wellbeing', summary: 'Coordinate access referral and follow-up.', stage: 'Waiting', priority: 'Standard', repId: 'R-103' },
-      { id: 'C-1051', memberId: 'MA-2044', category: 'Employment', summary: 'Prepare for workplace adjustments meeting.', stage: 'In progress', priority: 'Standard', repId: 'R-104' },
-      { id: 'C-1052', memberId: 'MA-2045', category: 'Housing and tenancy', summary: 'Urgent repair escalation and evidence pack.', stage: 'New', priority: 'High', repId: '' },
-      { id: 'C-1053', memberId: 'MA-2042', category: 'Benefits and income', summary: 'Check updated entitlement calculation.', stage: 'Waiting', priority: 'Standard', repId: 'R-102' }
-    ];
+    const sectors = ["Aerospace & Shipbuilding","Automotive Industries","Chemicals, Pharmaceuticals, Process and Textiles","Civil Air Transport","Community, Youth Workers and Not for Profit","Docks, Rail, Ferries & Waterways","Education","Energy and Utilities","Engineering, Manufacturing and Steel","Finance and Legal","Food, Drink and Agriculture","Government, Defence, Prisons & Contractors","Graphical, Paper, Media & Information Technology","Health","Local Authorities","Passenger Transport","Road Transport Commercial, Logistics and Retail Distribution","Service Industries","Unite Construction, Allied Trades and Technicians"];
+    const caseTypes = ["Disciplinary","Grievance","Capability","Absence management","Discrimination","Redundancy","Pay and contractual","Whistleblowing","Health and safety","Collective dispute","General employment advice"];
+    const branches = {"Demo Branch A":["North","South"],"Demo Branch B":["East"]};
+    const seedReps = [{"id":"R-101","name":"Maya Chen","region":"North","specialty":"Disciplinary","active":true,"capacity":10,"zones":["Demo Branch A|North"]},{"id":"R-102","name":"Idris Morgan","region":"South","specialty":"Pay and contractual","active":true,"capacity":10,"zones":["Demo Branch A|South"]},{"id":"R-103","name":"Sofia Patel","region":"East","specialty":"Absence management","active":true,"capacity":9,"zones":["Demo Branch B|East"]},{"id":"R-104","name":"Theo Bennett","region":"East","specialty":"Discrimination","active":true,"capacity":8,"zones":["Demo Branch B|East","Demo Branch A|South"]}];
+    let reps = load('ma-v5-reps',seedReps);
+    const seedMembers = [{"id":"00002041","name":"Nora Ellis","firstName":"Nora","lastName":"Ellis","email":"nora.ellis@example.test","phone":"020 7946 0111","employer":"Example Aerospace","workplace":"Assembly site","job":"Technician","sector":"Aerospace & Shipbuilding","branch":"Demo Branch A","zone":"North","status":"Active"},{"id":"00002042","name":"Samir Okafor","firstName":"Samir","lastName":"Okafor","email":"samir.okafor@example.test","phone":"020 7946 0112","employer":"Example Bank","workplace":"Service centre","job":"Business analyst","sector":"Finance and Legal","branch":"Demo Branch A","zone":"South","status":"Active"},{"id":"00002043","name":"Elena Brooks","firstName":"Elena","lastName":"Brooks","email":"elena.brooks@example.test","phone":"020 7946 0113","employer":"Example Health Trust","workplace":"Hospital","job":"Healthcare assistant","sector":"Health","branch":"Demo Branch B","zone":"East","status":"Active"},{"id":"00002044","name":"Jonah Price","firstName":"Jonah","lastName":"Price","email":"jonah.price@example.test","phone":"020 7946 0114","employer":"Example Transit","workplace":"Depot","job":"Driver","sector":"Passenger Transport","branch":"Demo Branch B","zone":"East","status":"Active"},{"id":"00002045","name":"Amina Clarke","firstName":"Amina","lastName":"Clarke","email":"amina.clarke@example.test","phone":"020 7946 0115","employer":"Example Council","workplace":"Civic centre","job":"Officer","sector":"Local Authorities","branch":"Demo Branch A","zone":"North","status":"Active"},{"id":"00002046","name":"Leo Walsh","firstName":"Leo","lastName":"Walsh","email":"leo.walsh@example.test","phone":"020 7946 0116","employer":"Example Logistics","workplace":"Distribution centre","job":"Warehouse operative","sector":"Road Transport Commercial, Logistics and Retail Distribution","branch":"Demo Branch A","zone":"South","status":"Active"}];
+    const seedCases = [{"id":"C-1048","memberId":"00002041","sector":"Aerospace & Shipbuilding","branch":"Demo Branch A","zone":"North","employer":"Example Aerospace","category":"Disciplinary","summary":"Prepare for disciplinary hearing following alleged misconduct.","status":"In progress","stage":"Formal hearing","priority":"High","repId":"R-101","hearing":"","deadline":"","desired":"","outcome":"","escalation":"None","created":"2026-12-04"},{"id":"C-1049","memberId":"00002042","sector":"Finance and Legal","branch":"Demo Branch A","zone":"South","employer":"Example Bank","category":"Redundancy","summary":"Review selection criteria and suitable alternative employment.","status":"New","stage":"Initial assessment","priority":"High","repId":"","hearing":"","deadline":"","desired":"","outcome":"","escalation":"None","created":"2026-12-04"},{"id":"C-1050","memberId":"00002043","sector":"Health","branch":"Demo Branch B","zone":"East","employer":"Example Health Trust","category":"Absence management","summary":"Support member through attendance review following sickness.","status":"Awaiting response","stage":"Investigation","priority":"Standard","repId":"R-103","hearing":"","deadline":"","desired":"","outcome":"","escalation":"None","created":"2026-12-04"},{"id":"C-1051","memberId":"00002044","sector":"Passenger Transport","branch":"Demo Branch B","zone":"East","employer":"Example Transit","category":"Discrimination","summary":"Prepare for a reasonable adjustments meeting.","status":"In progress","stage":"Informal resolution","priority":"Standard","repId":"R-104","hearing":"","deadline":"","desired":"","outcome":"","escalation":"None","created":"2026-12-04"},{"id":"C-1052","memberId":"00002045","sector":"Local Authorities","branch":"Demo Branch A","zone":"North","employer":"Example Council","category":"Grievance","summary":"Assist member with grievance relating to management conduct.","status":"New","stage":"Initial assessment","priority":"High","repId":"","hearing":"","deadline":"","desired":"","outcome":"","escalation":"None","created":"2026-12-04"},{"id":"C-1053","memberId":"00002046","sector":"Road Transport Commercial, Logistics and Retail Distribution","branch":"Demo Branch A","zone":"South","employer":"Example Logistics","category":"Pay and contractual","summary":"Challenge unpaid overtime and check contractual entitlement.","status":"Closed","stage":"Resolved","priority":"Standard","repId":"R-102","hearing":"","deadline":"","desired":"","outcome":"Outstanding overtime paid.","escalation":"None","created":"2026-12-04"}];
     const seedUsers = [
       { id: 'U-101', firstName: 'Alex', lastName: 'Marlow', email: 'alex.marlow@example.test', role: 'Administrator', repId: '', status: 'Active', lastLogin: 'Today, 09:12' },
       { id: 'U-102', firstName: 'Priya', lastName: 'Dale', email: 'priya.dale@example.test', role: 'Caseworker', repId: '', status: 'Active', lastLogin: 'Yesterday, 16:40' },
@@ -377,18 +358,19 @@
       Representative: { viewAll: false, register: false, create: false, allocate: false, update: true, audit: false, manage: false, reports: false },
       Manager: { viewAll: true, register: false, create: false, allocate: true, update: true, audit: true, manage: false, reports: true }
     };
-    let members = load('ma-members', seedMembers);
-    let cases = load('ma-cases', seedCases);
+    let members = load('ma-v5-members', seedMembers);
+    let cases = load('ma-v5-cases', seedCases);
     let users = load('ma-users', seedUsers);
+    let audit = load('ma-v5-audit', []);
 
     function load(key, fallback) {
       try { const value = JSON.parse(localStorage.getItem(key)); return Array.isArray(value) ? value : structuredClone(fallback); }
       catch { return structuredClone(fallback); }
     }
     function save() {
-      localStorage.setItem('ma-members', JSON.stringify(members));
-      localStorage.setItem('ma-cases', JSON.stringify(cases));
-      localStorage.setItem('ma-users', JSON.stringify(users));
+      localStorage.setItem('ma-v5-members', JSON.stringify(members));
+      localStorage.setItem('ma-v5-cases', JSON.stringify(cases));
+      localStorage.setItem('ma-users', JSON.stringify(users)); localStorage.setItem('ma-v5-audit', JSON.stringify(audit)); localStorage.setItem('ma-v5-reps', JSON.stringify(reps));
     }
     function initials(name) { return name.split(/\s+/).map(part => part[0]).join('').slice(0,2).toUpperCase(); }
     function safe(value) { const node = document.createElement('span'); node.textContent = value ?? ''; return node.innerHTML; }
@@ -402,36 +384,36 @@
       const highest = Math.max(start, ...collection.map(item => Number(item.id.split('-')[1]) || 0)); return `${prefix}-${highest + 1}`;
     }
 
-    function renderAll() { renderMembers(); renderCases(); renderReps(); renderUsers(); renderMetrics(); populateSelects(); }
+    function renderAll() { renderMembers(); renderCases(); renderReps(); renderUsers(); renderMetrics(); populateSelects(); renderReports(); renderAudit(); applyPermissions(); }
     function renderMetrics() {
       document.getElementById('memberCount').textContent = members.filter(m => m.status === 'Active').length;
-      document.getElementById('openCaseCount').textContent = cases.length;
-      const unallocated = cases.filter(c => !c.repId).length;
+      document.getElementById('openCaseCount').textContent = cases.filter(c=>c.status!=='Closed').length; const now = new Date().toISOString().slice(0,10); const week = new Date(Date.now()+7*86400000).toISOString().slice(0,10); document.getElementById('dueCount').textContent=cases.filter(c=>c.status!=='Closed'&&c.deadline>=now&&c.deadline<=week).length;
+      const unallocated = cases.filter(c => !c.repId && c.status!=='Closed').length;
       document.getElementById('unallocatedCount').textContent = unallocated;
       document.getElementById('queueUnallocatedCount').textContent = unallocated;
-      document.getElementById('highPriorityCount').textContent = cases.filter(c => c.priority === 'High').length;
+      document.getElementById('highPriorityCount').textContent = cases.filter(c => ['High','Urgent'].includes(c.priority)&&c.status!=='Closed').length;
       document.getElementById('repCount').textContent = reps.length;
     }
     function renderMembers() {
       const query = document.getElementById('memberFilter').value.trim().toLowerCase();
       const status = document.getElementById('memberStatusFilter').value;
-      const filtered = members.filter(m => (!query || `${m.name} ${m.id} ${m.email}`.toLowerCase().includes(query)) && (status === 'all' || m.status === status));
+      const filtered = members.filter(m => (!query || `${m.name} ${m.id} ${m.email} ${m.employer} ${m.sector}`.toLowerCase().includes(query)) && (status === 'all' || m.status === status));
       document.getElementById('memberResultCount').textContent = `${filtered.length} fictional member${filtered.length === 1 ? '' : 's'}`;
       document.getElementById('memberRows').innerHTML = filtered.length ? filtered.map(m => {
         const count = cases.filter(c => c.memberId === m.id).length;
-        return `<tr><td><div class="name-cell"><span class="initials">${initials(m.name)}</span><div><strong>${safe(m.name)}</strong><small>${safe(m.need)}</small></div></div></td><td>${safe(m.id)}</td><td><strong>${safe(m.email)}</strong><br><span class="muted">${safe(m.phone)}</span></td><td>${count}</td><td><span class="pill ${m.status === 'Active' ? 'green' : 'amber'}">${safe(m.status)}</span></td><td><button class="table-action" data-member="${m.id}">Open →</button></td></tr>`;
+        return `<tr><td><div class="name-cell"><span class="initials">${initials(m.name)}</span><div><strong>${safe(m.name)}</strong><small>${safe(m.employer)} · ${safe(m.sector)}</small></div></div></td><td>${safe(m.id)}</td><td><strong>${safe(m.email)}</strong><br><span class="muted">${safe(m.phone)}</span></td><td>${count}</td><td><span class="pill ${m.status === 'Active' ? 'green' : 'amber'}">${safe(m.status)}</span></td><td><button class="table-action" data-member="${m.id}">Open →</button></td></tr>`;
       }).join('') : '<tr><td colspan="6" class="empty">No members match these filters.</td></tr>';
     }
     function renderCases() {
       const stage = document.getElementById('caseFilter').value;
-      const filtered = cases.filter(c => stage === 'all' || c.stage === stage);
+      const sector = document.getElementById('caseSectorFilter').value; const filtered = cases.filter(c => (stage === 'all' || c.status === stage) && (sector === 'all' || c.sector === sector));
       document.getElementById('caseList').innerHTML = filtered.length ? filtered.map(c => {
         const member = person(c.memberId); const rep = representative(c.repId);
-        return `<article class="case-card"><div><h3>${safe(c.id)} · ${safe(member?.name || 'Unknown member')}</h3><p>${safe(c.summary)}</p><div class="case-meta"><span class="pill ${c.priority === 'High' ? 'red' : 'blue'}">${safe(c.priority)}</span><span class="pill">${safe(c.stage)}</span><span class="pill ${rep ? 'green' : 'amber'}">${rep ? safe(rep.name) : 'Unallocated'}</span></div></div><button class="table-action" data-case="${c.id}">Review →</button></article>`;
+        return `<article class="case-card"><div><h3>${safe(c.id)} · ${safe(member?.name || 'Unknown member')}</h3><p>${safe(c.category)} · ${safe(c.sector)}<br>${safe(c.summary)}</p><div class="case-meta"><span class="pill ${c.priority === 'High' ? 'red' : 'blue'}">${safe(c.priority)}</span><span class="pill">${safe(c.status)} · ${safe(c.stage)}</span><span class="pill ${rep ? 'green' : 'amber'}">${rep ? safe(rep.name) : 'Unallocated'}</span></div></div><button class="table-action" data-case="${c.id}">Review →</button></article>`;
       }).join('') : '<div class="empty">No cases match this stage.</div>';
     }
     function renderReps() {
-      document.getElementById('repGrid').innerHTML = reps.map(rep => `<article class="panel rep-card"><span class="initials">${initials(rep.name)}</span><h2>${safe(rep.name)}</h2><p>${safe(rep.region)} region · ${safe(rep.specialty)}</p><div class="capacity-label"><span>Active caseload</span><strong>${rep.active} / ${rep.capacity}</strong></div><div class="capacity"><span style="width:${Math.round(rep.active / rep.capacity * 100)}%"></span></div></article>`).join('');
+      document.getElementById('repGrid').innerHTML = reps.map(r=>{const n=cases.filter(c=>c.repId===r.id&&c.status!=='Closed').length;return '<article class="panel rep-card"><span class="initials">'+initials(r.name)+'</span><h2>'+safe(r.name)+'</h2><p>'+safe(r.type||'Representative')+' · '+safe(r.specialty)+'<br>'+safe((r.zones||[]).join(', '))+'</p><p>'+safe(r.active?'Active':'Inactive')+' · '+n+' open cases</p><button class="table-action" data-edit-rep="'+r.id+'">Edit →</button></article>';}).join('');
     }
     function renderUsers() {
       const query = document.getElementById('userFilter').value.trim().toLowerCase();
@@ -453,7 +435,7 @@
       const repOptions = reps.map(rep => `<option value="${rep.id}">${safe(rep.name)} · ${safe(rep.specialty)}</option>`).join('');
       document.getElementById('userRep').innerHTML = '<option value="">No representative association</option>' + repOptions;
       document.getElementById('caseRep').innerHTML = '<option value="">Leave unallocated</option>' + repOptions;
-      document.getElementById('caseMember').innerHTML = members.map(m => `<option value="${m.id}">${safe(m.name)} · ${safe(m.id)}</option>`).join('');
+      document.getElementById('caseMember').innerHTML = members.map(m => `<option value="${m.id}">${safe(m.name)} · ${safe(m.id)}</option>`).join(''); const actor=document.getElementById('actorSelect'); const prev=actor.value; actor.innerHTML=users.filter(u=>u.status==='Active').map(u=>`<option value="${u.id}">${safe(u.firstName+' '+u.lastName)}</option>`).join(''); if(users.some(u=>u.id===prev&&u.status==='Active'))actor.value=prev; const rr=document.getElementById('reportRep');const old=rr.value;rr.innerHTML='<option value="All">All</option><option value="Unallocated">Unallocated</option>'+reps.map(r=>`<option value="${r.id}">${safe(r.name)}</option>`).join(''); if([...rr.options].some(o=>o.value===old))rr.value=old;
     }
 
     function showView(name) {
@@ -468,14 +450,14 @@
       document.querySelectorAll('.permission-register').forEach(el => el.disabled = !p.register);
       document.querySelectorAll('.permission-create').forEach(el => el.disabled = !p.create);
       document.querySelectorAll('.permission-manage').forEach(el => { el.disabled = !p.manage; el.hidden = !p.manage; });
-      const userNav = document.getElementById('userAdminNav'); userNav.hidden = !p.manage;
-      if (!p.manage && document.getElementById('usersView').classList.contains('active')) showView('members');
+      const userNav = document.getElementById('userAdminNav'); userNav.hidden = !p.manage; document.getElementById('auditNav').hidden=!p.audit; document.querySelector('[data-view="reports"]').hidden=!p.reports; if((!p.audit&&document.getElementById('auditView').classList.contains('active'))||(!p.reports&&document.getElementById('reportsView').classList.contains('active'))) showView('members');
+      document.getElementById('addRepButton').disabled=!p.allocate; if (!p.manage && document.getElementById('usersView').classList.contains('active')) showView('members');
       document.getElementById('rolePreview').title = `UI preview: ${role}. This is not authentication or security.`;
     }
     document.getElementById('rolePreview').addEventListener('change', () => { applyPermissions(); toast(`Previewing ${document.getElementById('rolePreview').value} controls — demo only`); });
 
     function openDialog(id) { const dialog = document.getElementById(id); if (!dialog.open) dialog.showModal(); }
-    document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => { if (!button.disabled) openDialog(button.dataset.open); }));
+    document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => { if (!button.disabled) { if(button.dataset.open==='memberModal') editMember(); else openDialog(button.dataset.open); } }));
     document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
     document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); }));
 
@@ -492,33 +474,95 @@
       const id = document.getElementById('userId').value; const email = document.getElementById('userEmail').value.trim().toLowerCase();
       if (users.some(u => u.email.toLowerCase() === email && u.id !== id)) { document.getElementById('emailError').textContent = 'That email is already used by another demo user.'; document.getElementById('userEmail').focus(); return; }
       const record = { id: id || nextId('U', users, 100), firstName: document.getElementById('firstName').value.trim(), lastName: document.getElementById('lastName').value.trim(), email, role: document.getElementById('userRole').value, repId: document.getElementById('userRep').value, status: document.getElementById('userStatus').value, lastLogin: id ? users.find(u => u.id === id).lastLogin : 'Never' };
-      if (id) users = users.map(u => u.id === id ? record : u); else users.push(record);
-      save(); renderUsers(); form.closest('dialog').close(); toast(id ? 'Demo user updated' : 'Demo user added');
+      logChange('USER',record.id,id?users.find(u=>u.id===id):null,record); if (id) users = users.map(u => u.id === id ? record : u); else users.push(record);
+      save(); renderAll(); form.closest('dialog').close(); toast(id ? 'Demo user updated' : 'Demo user added');
     });
     document.getElementById('userEmail').addEventListener('input', () => document.getElementById('emailError').textContent = '');
 
-    document.getElementById('memberForm').addEventListener('submit', event => {
-      event.preventDefault(); if (!event.currentTarget.reportValidity()) return;
-      const member = { id: nextId('MA', members, 2040), name: `${document.getElementById('memberFirst').value.trim()} ${document.getElementById('memberLast').value.trim()}`, email: document.getElementById('memberEmail').value.trim().toLowerCase(), phone: document.getElementById('memberPhone').value.trim(), need: document.getElementById('memberNeed').value, status: 'Active' };
-      members.push(member); save(); renderAll(); event.currentTarget.reset(); event.currentTarget.closest('dialog').close(); toast(`${member.name} added to the demo`);
+
+    const $=id=>document.getElementById(id);
+    const value=id=>$(id).value.trim();
+    const set=(id,v)=>$(id).value=v??'';
+    const permission=key=>PERMISSIONS[$('rolePreview').value][key];
+    function logChange(entity,id,before,after){
+      const changes=Object.keys(after).filter(k=>(before?.[k]??null)!==(after[k]??null) && JSON.stringify(before?.[k]??null)!==JSON.stringify(after[k]??null)).map(k=>({attributeName:k,oldValue:before?.[k]??null,newValue:after[k]??null}));
+      if(changes.length){const actor=users.find(u=>u.id===$('actorSelect').value);audit.unshift({auditId:Date.now()+'-'+Math.random().toString(36).slice(2,7),entity,id,operation:before?'UPDATE':'INSERT',changedBy:actor?.id??null,actor:actor?actor.firstName+' '+actor.lastName:'Demo actor',changedAt:new Date().toISOString(),changes});}
+    }
+    function renderAudit(){
+      const q=value('auditFilter').toLowerCase();
+      $('auditRows').innerHTML=audit.filter(a=>JSON.stringify(a).toLowerCase().includes(q)).map(a=>'<article class="case-card"><div style="width:100%"><h3>'+safe(a.entity+' '+a.id+' · '+a.operation)+'</h3><p>'+safe(a.actor+' · '+new Date(a.changedAt).toLocaleString('en-GB'))+'</p><div class="table-wrap"><table><thead><tr><th>Field</th><th>Previous value</th><th>New value</th></tr></thead><tbody>'+a.changes.map(c=>'<tr><td>'+safe(c.attributeName)+'</td><td>'+safe(c.oldValue===null?'NULL':String(c.oldValue))+'</td><td>'+safe(c.newValue===null?'NULL':String(c.newValue))+'</td></tr>').join('')+'</tbody></table></div></div></article>').join('')||'<p class="muted">No recorded changes. Edit a fictional case, member or user to see the delta.</p>';
+    }
+    function renderReports(){
+      const match=(key,v)=>value(key)==='All'||value(key)===v;
+      const q=value('reportEmployer').toLowerCase();
+      const rows=cases.filter(c=>match('reportSector',c.sector)&&match('reportCategory',c.category)&&match('reportStatus',c.status)&&match('reportBranch',c.branch)&&(!q||c.employer.toLowerCase().includes(q))&&match('reportRep',c.repId||'Unallocated'));
+      $('reportTotal').textContent=rows.length;$('reportOpen').textContent=rows.filter(c=>c.status!=='Closed').length;$('reportClosed').textContent=rows.filter(c=>c.status==='Closed').length;$('reportUnallocated').textContent=rows.filter(c=>!c.repId&&c.status!=='Closed').length;
+      const breakdown=(list,key,id)=>{$(id).innerHTML=list.map(n=>({n,count:rows.filter(c=>c[key]===n).length})).filter(x=>x.count).sort((a,b)=>b.count-a.count).map(x=>'<div class="case-card"><div style="flex:1"><h3>'+safe(x.n)+'</h3><div class="capacity" style="margin-top:10px"><span style="width:'+Math.round(x.count/rows.length*100)+'%"></span></div></div><strong>'+x.count+'</strong></div>').join('')||'<p class="muted">No cases match the current filters.</p>';};
+      breakdown(sectors,'sector','sectorReport');breakdown(caseTypes,'category','categoryReport');
+    }
+    function zoneOptions(){const z=$('memberZone').value;$('memberZone').innerHTML=(branches[value('memberBranch')]||[]).map(x=>'<option>'+safe(x)+'</option>').join('');if([...$('memberZone').options].some(o=>o.value===z))set('memberZone',z);}
+    function editMember(id){
+      if(!permission('register'))return;const m=person(id);$('memberForm').reset();set('memberEditId',m?.id);set('memberId',m?.id);$('memberId').readOnly=!!m;
+      $('memberModalTitle').textContent=m?'Edit member':'Add member';$('memberId').setCustomValidity('');
+      if(m){set('memberFirst',m.firstName);set('memberLast',m.lastName);set('memberEmail',m.email);set('memberPhone',m.phone);set('memberEmployer',m.employer);set('memberWorkplace',m.workplace);set('memberJob',m.job);set('memberBranch',m.branch);set('memberSector',m.sector);}
+      zoneOptions();if(m)set('memberZone',m.zone);openDialog('memberModal');
+    }
+    $('memberBranch').addEventListener('change',zoneOptions);
+    $('memberId').addEventListener('input',()=> $('memberId').setCustomValidity(''));
+    $('memberForm').addEventListener('submit',e=>{
+      e.preventDefault();if(!permission('register')||!e.currentTarget.reportValidity())return;
+      const id=value('memberId'),edit=value('memberEditId'),old=person(edit);
+      if(members.some(m=>m.id===id&&m.id!==edit)){$('memberId').setCustomValidity('Membership number already exists');$('memberId').reportValidity();return;}
+      const record={id,firstName:value('memberFirst'),lastName:value('memberLast'),name:value('memberFirst')+' '+value('memberLast'),email:value('memberEmail'),phone:value('memberPhone'),employer:value('memberEmployer'),workplace:value('memberWorkplace'),job:value('memberJob'),branch:value('memberBranch'),zone:value('memberZone'),sector:value('memberSector'),status:old?.status||'Active'};
+      logChange('MEMBER',id,old,record);if(old)members=members.map(m=>m.id===id?record:m);else members.push(record);
+      save();renderAll();$('memberModal').close();openMember(id);toast(old?'Member updated':'Member added');
     });
-    document.getElementById('caseForm').addEventListener('submit', event => {
-      event.preventDefault(); if (!event.currentTarget.reportValidity()) return;
-      const record = { id: nextId('C', cases, 1047), memberId: document.getElementById('caseMember').value, category: document.getElementById('caseCategory').value, summary: document.getElementById('caseSummary').value.trim(), stage: 'New', priority: document.getElementById('casePriority').value, repId: document.getElementById('caseRep').value };
-      cases.unshift(record); save(); renderAll(); event.currentTarget.reset(); event.currentTarget.closest('dialog').close(); showView('cases'); toast(`${record.id} created`);
+    function openMember(id){
+      const m=person(id);if(!m)return;const d=$('memberProfile');$('profileTitle').textContent=m.name+' · '+m.id;
+      $('profileBody').innerHTML='<p><strong>'+safe(m.employer)+'</strong> · '+safe(m.workplace)+' · '+safe(m.job)+'</p><p>'+safe(m.sector)+' · '+safe(m.branch)+' · '+safe(m.zone)+'</p><p>'+safe(m.email)+' · '+safe(m.phone)+'</p><h3>Existing workplace cases</h3>'+cases.filter(c=>c.memberId===id).map(c=>'<div class="case-card"><div><strong>'+safe(c.id+' · '+c.category)+'</strong><p>'+safe(c.status+' · '+c.stage)+'</p></div><button class="table-action" data-profile-case="'+c.id+'">Review →</button></div>').join('')+'<div class="actions" style="margin-top:18px"><button class="btn" id="profileEdit">Edit member</button><button class="btn primary" id="profileCreate">＋ Create workplace case</button></div>';
+      $('profileEdit').disabled=!permission('register');$('profileCreate').disabled=!permission('create');$('profileEdit').onclick=()=>{d.close();editMember(id);};$('profileCreate').onclick=()=>{d.close();editCase(null,id);};
+      $('profileBody').querySelectorAll('[data-profile-case]').forEach(b=>b.onclick=()=>{d.close();editCase(b.dataset.profileCase,id);});openDialog('memberProfile');
+    }
+    function repOptions(memberId,selected){
+      const m=person(memberId);const opts=reps.filter(r=>r.active&&(r.zones||[]).includes(m?.branch+'|'+m?.zone)||r.id===selected);
+      $('caseRep').innerHTML='<option value="">Leave unallocated</option>'+opts.map(r=>'<option value="'+safe(r.id)+'">'+safe(r.name+' · '+r.specialty)+'</option>').join('');set('caseRep',selected||'');
+    }
+    function editCase(id,memberId){
+      const c=cases.find(x=>x.id===id);if(!c&&!permission('create'))return;if(c&&!permission('update'))return;
+      const m=person(c?.memberId||memberId);if(!m)return;$('caseForm').reset();set('caseEditId',c?.id);set('caseMember',m.id);$('caseMember').disabled=true;
+      $('caseModalTitle').textContent=c?'Review '+c.id:'Create workplace case';set('caseCategory',c?.category||caseTypes[0]);set('casePriority',c?.priority||'Standard');set('caseStatus',c?.status||'New');set('caseStage',c?.stage||'Initial assessment');set('caseSummary',c?.summary);set('caseHearing',c?.hearing);set('caseDeadline',c?.deadline);set('caseDesired',c?.desired);set('caseOutcome',c?.outcome);set('caseEscalation',c?.escalation||'None');
+      repOptions(m.id,c?.repId);$('caseRep').disabled=!permission('allocate');$('caseSectorNote').textContent='Sector at case opening: '+(c?.sector||m.sector)+' · '+(c?.branch||m.branch);openDialog('caseModal');
+    }
+    $('caseForm').addEventListener('submit',e=>{
+      e.preventDefault();if(!e.currentTarget.reportValidity())return;const id=value('caseEditId'),old=cases.find(c=>c.id===id);if(old?!permission('update'):!permission('create'))return;
+      const m=person(value('caseMember'));if(!m)return;
+      const record={id:id||nextId('C',cases,1047),memberId:m.id,sector:old?.sector||m.sector,branch:old?.branch||m.branch,zone:old?.zone||m.zone,employer:old?.employer||m.employer,category:value('caseCategory'),summary:value('caseSummary'),status:value('caseStatus'),stage:value('caseStage'),priority:value('casePriority'),repId:permission('allocate')?value('caseRep'):(old?.repId||''),hearing:value('caseHearing'),deadline:value('caseDeadline'),desired:value('caseDesired'),outcome:value('caseOutcome'),escalation:value('caseEscalation'),created:old?.created||new Date().toISOString().slice(0,10)};
+      logChange('CASE_RECORD',record.id,old,record);if(old)cases=cases.map(c=>c.id===id?record:c);else cases.unshift(record);save();renderAll();$('caseModal').close();showView('cases');toast(record.id+' saved');
     });
-    document.getElementById('memberRows').addEventListener('click', event => { const button = event.target.closest('[data-member]'); if (button) toast(`${person(button.dataset.member)?.name}: profile detail is represented by this directory row`); });
-    document.getElementById('caseList').addEventListener('click', event => { const button = event.target.closest('[data-case]'); if (button) toast(`${button.dataset.case} opened in review mode (prototype)`); });
+    $('findMemberForCase').addEventListener('click',()=>showView('members'));
+    $('memberRows').addEventListener('click',e=>{const b=e.target.closest('[data-member]');if(b)openMember(b.dataset.member);});
+    $('caseList').addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)editCase(b.dataset.case);});
+    ['reportSector','reportCategory','reportStatus','reportBranch','reportEmployer','reportRep'].forEach(id=>$(id).addEventListener('input',renderReports));
+    $('auditFilter').addEventListener('input',renderAudit);
 
     ['memberFilter','memberStatusFilter'].forEach(id => document.getElementById(id).addEventListener('input', renderMembers));
     ['userFilter','roleFilter','userStatusFilter'].forEach(id => document.getElementById(id).addEventListener('input', renderUsers));
-    document.getElementById('caseFilter').addEventListener('input', renderCases);
+    document.getElementById('caseFilter').addEventListener('input', renderCases); document.getElementById('caseSectorFilter').addEventListener('input',renderCases);
     document.getElementById('globalSearch').addEventListener('input', event => { document.getElementById('memberFilter').value = event.target.value; showView('members'); renderMembers(); });
     document.getElementById('exportMembers').addEventListener('click', () => toast('Export is intentionally disabled in this public-data prototype'));
     document.getElementById('resetDemo').addEventListener('click', () => {
       if (!confirm('Reset all browser-only members, cases and users to the fictional starting data?')) return;
-      members = structuredClone(seedMembers); cases = structuredClone(seedCases); users = structuredClone(seedUsers); save(); renderAll(); toast('Fictional demo data reset');
+      members = structuredClone(seedMembers); cases = structuredClone(seedCases); users = structuredClone(seedUsers); reps = structuredClone(seedReps); audit=[]; save(); renderAll(); toast('Fictional demo data reset');
     });
+
+
+    function editRep(id){
+      if(!permission('allocate'))return;const r=representative(id);$('repForm').reset();set('repEditId',r?.id);set('repName',r?.name);set('repEmail',r?.email);set('repPhone',r?.phone);set('repType',r?.type||'Representative');set('repSpecialty',r?.specialty||caseTypes[0]);set('repActive',r?.active===false?'Inactive':'Active');$('repModalTitle').textContent=r?'Edit representative':'Add representative';
+      $('repZones').innerHTML=Object.entries(branches).flatMap(([b,zs])=>zs.map(z=>{const key=b+'|'+z;return '<label style="display:block;margin:6px 0"><input style="width:auto" type="checkbox" name="repZone" value="'+safe(key)+'" '+((r?.zones||[]).includes(key)?'checked':'')+'> '+safe(b+' · '+z)+'</label>'})).join('');openDialog('repModal');
+    }
+    $('addRepButton').addEventListener('click',()=>editRep());
+    $('repGrid').addEventListener('click',e=>{const b=e.target.closest('[data-edit-rep]');if(b)editRep(b.dataset.editRep);});
+    $('repForm').addEventListener('submit',e=>{e.preventDefault();if(!permission('allocate')||!e.currentTarget.reportValidity())return;const id=value('repEditId'),old=representative(id);const zones=[...document.querySelectorAll('[name="repZone"]:checked')].map(x=>x.value);if(!zones.length){toast('Select at least one geographic zone');return;}const record={id:id||nextId('R',reps,100),name:value('repName'),email:value('repEmail'),phone:value('repPhone'),type:value('repType'),specialty:value('repSpecialty'),active:value('repActive')==='Active',zones,capacity:old?.capacity||10};logChange('REPRESENTATIVE',record.id,old,record);if(old)reps=reps.map(r=>r.id===id?record:r);else reps.push(record);save();renderAll();$('repModal').close();toast('Representative saved');});
 
     renderMatrix(); renderAll(); applyPermissions();
   </script>
